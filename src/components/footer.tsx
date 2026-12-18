@@ -6,7 +6,7 @@ const links = [
   { href: "/about", label: "About" },
   { href: "/blog", label: "Writing" },
   { href: "/experiments", label: "Lab" },
-  { href: "/now", label: "Now" },
+  { href: "/now", label: "Current" },
 ];
 
 export default function Footer() {

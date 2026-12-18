@@ -366,28 +366,154 @@ a.link-draw.text-ink:hover {
   transform: scaleX(1);
 }
 
-.btn-fill {
+@property --btn-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.btn-fill,
+.btn-line {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease,
+    filter 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-fill {
+  border: 0;
+  background:
+    linear-gradient(
+      120deg,
+      #f3c98a 0%,
+      #ef8a62 24%,
+      #e0568f 48%,
+      #6a6dff 74%,
+      #2ec8c0 100%
+    );
+  color: #1c1610;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 28px rgba(224, 86, 143, 0.28);
+}
+
+.btn-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.5) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
 }
 
 .btn-fill:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px var(--glow-strong);
+  transform: translateY(-2px) scale(1.03);
+  filter: saturate(1.18) brightness(1.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 14px 34px rgba(106, 109, 255, 0.32),
+    0 0 28px rgba(46, 200, 192, 0.28);
+}
+
+.btn-fill:hover::after {
+  transform: translateX(130%);
 }
 
 .btn-line {
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--ink);
+}
+
+.btn-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--btn-angle),
+    #3dce6a,
+    #2ec8c0,
+    #3a6bff,
+    #b44bd4,
+    #f24b7a,
+    #f3c98a,
+    #3dce6a
+  );
+  pointer-events: none;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: btn-spin 8s linear infinite;
 }
 
 .btn-line:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  transform: translateY(-2px);
   color: var(--ink);
+  background:
+    linear-gradient(
+      120deg,
+      rgba(243, 201, 138, 0.18),
+      rgba(224, 86, 143, 0.16),
+      rgba(106, 109, 255, 0.16),
+      rgba(46, 200, 192, 0.18)
+    );
+  box-shadow:
+    0 10px 26px rgba(106, 109, 255, 0.18),
+    0 0 22px rgba(224, 86, 143, 0.16);
+}
+
+.btn-line:hover::before {
+  animation-duration: 2.4s;
+}
+
+@keyframes btn-spin {
+  to {
+    --btn-angle: 360deg;
+  }
+}
+
+.home-mark {
+  display: inline-flex;
+}
+
+.home-mark svg {
+  overflow: visible;
+}
+
+.home-mark .tl-mark-a,
+.home-mark .tl-mark-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-mark:hover .tl-mark-a,
+.home-mark:focus-visible .tl-mark-a {
+  transform: translate(-28px, -22px);
+}
+
+.home-mark:hover .tl-mark-b,
+.home-mark:focus-visible .tl-mark-b {
+  transform: translate(28px, 22px);
+}
+
+.home-mark:hover .tl-mark-fill,
+.home-mark:focus-visible .tl-mark-fill {
+  fill: url(#tl-mark-gradient);
 }
 
 .cube-field {
@@ -424,11 +550,24 @@ a.link-draw.text-ink:hover {
 
   .tune-ring::before,
   .tune-ring:hover::before,
-  .tune-ring[aria-expanded="true"]::before {
+  .tune-ring[aria-expanded="true"]::before,
+  .btn-line::before,
+  .btn-line:hover::before {
     animation: none;
   }
 
-  .btn-fill:hover {
+  .btn-fill:hover,
+  .btn-line:hover,
+  .home-mark:hover .tl-mark-a,
+  .home-mark:focus-visible .tl-mark-a,
+  .home-mark:hover .tl-mark-b,
+  .home-mark:focus-visible .tl-mark-b {
     transform: none;
+  }
+
+  .btn-fill::after,
+  .btn-fill:hover::after {
+    transform: none;
+    opacity: 0;
   }
 }

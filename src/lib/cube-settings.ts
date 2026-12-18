@@ -18,11 +18,12 @@ export const cubeDefaults: CubeSettings = {
   frequency: 17.9,
   threshold: 0.53,
   speed: 1.33,
-  spin: 0.37,
+  spin: 0.3,
   size: 1.54,
 };
 
 export const CUBE_SETTINGS_KEY = "cube-contours";
+const SPIN_SLOWDOWN_KEY = "cube-spin-slower";
 
 export function readCubeSettings(): CubeSettings {
   if (typeof window === "undefined") return cubeDefaults;
@@ -32,6 +33,14 @@ export function readCubeSettings(): CubeSettings {
     const parsed = JSON.parse(raw) as Partial<CubeSettings>;
     const next = { ...cubeDefaults, ...parsed };
     if (!noiseKinds.includes(next.noise)) next.noise = cubeDefaults.noise;
+    if (
+      typeof parsed.spin === "number" &&
+      window.localStorage.getItem(SPIN_SLOWDOWN_KEY) !== "1"
+    ) {
+      window.localStorage.setItem(SPIN_SLOWDOWN_KEY, "1");
+      next.spin = Math.round(parsed.spin * 0.8 * 100) / 100;
+      writeCubeSettings(next);
+    }
     return next;
   } catch {
     return cubeDefaults;

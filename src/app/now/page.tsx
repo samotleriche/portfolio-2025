@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHeader from "@/components/site/page-header";
 import { now } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Now",
-  description: "What Tomas Leriche is working on right now.",
+  title: "Current Projects",
+  description: "Current technical and professional work by Tomas Leriche.",
 };
 
 export default function NowPage() {
   return (
     <div className="w-section py-16 md:py-24">
-      <PageHeader eyebrow={`Updated ${now.updated}`} title="Now">
-        A short log, in the spirit of a now page. I change it when something
-        actually changes.
+      <PageHeader eyebrow={`Updated ${now.updated}`} title="Current Projects">
+        The technical and professional work I am focused on right now.
       </PageHeader>
 
       <ul className="mt-14 max-w-2xl">
@@ -25,18 +23,6 @@ export default function NowPage() {
         ))}
       </ul>
 
-      <p className="mt-10 max-w-xl text-muted">
-        There’s also a{" "}
-        <Link href="/markets" className="text-accent">
-          markets
-        </Link>{" "}
-        page. It’s still a blank notebook. Writing that belongs somewhere lives
-        under{" "}
-        <Link href="/blog" className="text-accent">
-          Writing
-        </Link>
-        .
-      </p>
     </div>
   );
 }

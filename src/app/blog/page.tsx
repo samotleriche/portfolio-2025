@@ -7,7 +7,7 @@ import { getPublishedPosts } from "@/lib/blog-server";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Notes by Tomas Leriche on software, motion, and whatever is worth keeping.",
+    "Random thoughts and some philosophy.",
 };
 
 export default function BlogPage() {
@@ -27,8 +27,7 @@ export default function BlogPage() {
     <div className="w-section py-16 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <PageHeader eyebrow="Notebook" title="Writing">
-          Notes on software, motion, and whatever is worth keeping. I publish a
-          piece when it’s finished.
+          Random thoughts and some philosophy.
         </PageHeader>
         <Link href="/feed.xml" className="link-draw text-sm text-muted">
           RSS

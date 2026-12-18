@@ -61,11 +61,11 @@ export default function WritingList({ posts }: { posts: WritingPost[] }) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setCategory(item)}
-                className={`rounded-full px-3 py-1.5 text-sm capitalize transition-colors ${
+                className={
                   selected
-                    ? "bg-accent text-accent-ink"
-                    : "text-muted hover:bg-accent-soft hover:text-ink"
-                }`}
+                    ? "btn-fill inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium"
+                    : "btn-line inline-flex items-center rounded-full border border-line px-5 py-2.5 text-sm text-ink"
+                }
               >
                 {item === "all" ? "All" : formatCategory(item)}
               </button>

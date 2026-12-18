@@ -36,7 +36,7 @@ export const projects: readonly Project[] = [
     blurb: "The public site for Gradle’s build platform. It used to be Gradle.com.",
     summary:
       "I built this with design and marketing while it was still Gradle.com. The name changed, and the old address redirects. Next.js for the site, GSAP for the motion, and a component library in Storybook. It’s a page a lot of developers actually pass through.",
-    tech: "Next.js, GSAP, and Storybook.",
+    tech: "TypeScript, React, Next.js, Tailwind CSS, GSAP, Storybook, Vitest, Playwright, GitHub Actions, Pardot, Figma, Spline, Rive, Google Tag Manager, and Google Analytics.",
     practice:
       "September 2023 to December 2025. I worked with design and marketing on one site, from the Gradle.com launch through the rename to Develocity.",
     featured: true,
@@ -50,7 +50,7 @@ export const projects: readonly Project[] = [
     blurb: "A fine-art collection by Asaf and Tomer Hanuka.",
     summary:
       "Moodies is 7,401 pieces from Asaf and Tomer Hanuka, generated from 32 emotion portraits they called Pure Souls. The mint was pay what you feel. The site also held the print shop and the plan for those prints to keep touring.",
-    tech: "Next.js.",
+    tech: "TypeScript, React, Next.js, Vercel, Solidity, ethers.js, GSAP, and Google Analytics.",
     practice:
       "August 2022, at Long Lost Friends. I led engineering: staffed design and engineering, chose the architecture, and ran the pipeline from the portraits to the mint.",
     featured: true,
@@ -64,9 +64,9 @@ export const projects: readonly Project[] = [
     blurb: "A token-gated sci-fi series and game.",
     summary:
       "Ghosts of the Deep is a sci-fi series and scavenger hunt from Anonymous Content and Phil Gelatt. The site is where holders unlocked episodes, built ships, and played as the crew.",
-    tech: "Next.js.",
+    tech: "TypeScript, React, Next.js, Vercel, and Google Analytics.",
     practice:
-      "Long Lost Friends, 2022 to 2023. I led engineering on the site: staffed the team, chose the architecture, and kept design and development on one pipeline.",
+      "Long Lost Friends, 2022 to 2023. I built it myself, with a designer.",
     featured: true,
     video: "/work/ghosts.webm",
     poster: "/work/ghosts.jpg",
@@ -78,7 +78,7 @@ export const projects: readonly Project[] = [
     blurb: "The Web3 home for the Tokyo fashion house.",
     summary:
       "This is Ambush’s public site for its digital work, from the POW! Reboot through the later collaborations on the page.",
-    tech: "Nuxt.",
+    tech: "TypeScript, Nuxt, Vercel, and Google Analytics.",
     practice:
       "Long Lost Friends, 2022 to 2023. I staffed design and engineering, chose the architecture, and ran the pipeline that shipped the site.",
     featured: true,
@@ -91,8 +91,8 @@ export const projects: readonly Project[] = [
     role: "Head of software development",
     blurb: "A story site for a collection of animated aircraft.",
     summary:
-      "Cloud Niners is a narrative site for 5,555 animated aircraft, told as a flight log. The artwork was made in Unreal Engine. The site is the hangar: the legend, the traits, and the flight path.",
-    tech: "Next.js. The artwork was made in Unreal Engine.",
+      "Cloud Niners is a narrative site for 5,555 animated aircraft, told as a flight log. The site is the hangar: the legend, the traits, and the flight path.",
+    tech: "TypeScript, React, Next.js, Vercel, and GSAP. The side scrolling was done in GSAP.",
     practice:
       "The published flight path dates development to January through April 2022. At Long Lost Friends I led engineering, staffed design and engineering, and set the pipeline for the site.",
     video: "/work/cloud-niners.webm",
@@ -100,22 +100,23 @@ export const projects: readonly Project[] = [
   },
   {
     name: "Paragons",
-    href: "https://paragonsnft.com",
+    href: "https://paragons-pvl6znwmu-paragons.vercel.app/",
     role: "Product and architecture",
     blurb: "A Web3 product from Non-Fungible Labs.",
     summary:
       "Paragons came out of Non-Fungible Labs, later acquired by Futureverse. I worked on the product and the architecture underneath it: minting pages, an NFT marketplace, and interactive 3D on the web.",
+    tech: "TypeScript, React, Next.js, Three.js, GSAP, SCSS, Web3.js, and ethers.js.",
     video: "/work/paragons.webm",
     poster: "/work/paragons.jpg",
   },
   {
     name: "Vandalz",
     href: "https://vandalz-web.vercel.app/",
-    role: "Head of software development",
+    role: "Lead Engineer",
     blurb: "Whisbe’s 11,112-piece collection.",
     summary:
-      "Vandalz is an 11,112-piece collection from Whisbe, who co-founded Long Lost Friends. The site was the public face of the mint.",
-    tech: "Next.js.",
+      "Vandalz is an 11,112-piece collection from Whisbe, who co-founded Long Lost Friends. The site was the public face of the collection.",
+    tech: "TypeScript, React, Next.js, Vercel, Solidity, and ethers.js.",
     practice:
       "June 2022. I led engineering at Long Lost Friends: staffed design and engineering, chose the architecture, and ran the pipeline through the mint.",
     video: "/work/vandalz.webm",
@@ -128,7 +129,7 @@ export const projects: readonly Project[] = [
     blurb: "A site pairing virtual land with a resort in Costa Rica.",
     summary:
       "Meta Rica proposed a country club in two places: a metaverse, and 600 acres in Costa Rica. The site laid out the path from a free token to virtual land, then access to the real property.",
-    tech: "Next.js.",
+    tech: "TypeScript, React, Next.js, Vercel, Solidity, and ethers.js.",
     practice:
       "Long Lost Friends, 2022 to 2023. I led engineering on the site, chose the architecture, and kept design and development on one pipeline.",
     video: "/work/meta-rica.webm",
@@ -141,6 +142,7 @@ export const projects: readonly Project[] = [
     blurb: "An earlier site, built to learn Three.js in public.",
     summary:
       "Before this site I made a portfolio as a 3D scene. It was a place to try Three.js where someone else could actually see it.",
+    tech: "React, Next.js, Three.js, and R3F.",
     video: "/work/three-d.webm",
     poster: "/work/three-d.jpg",
   },
@@ -149,21 +151,34 @@ export const projects: readonly Project[] = [
 export const honorableMentions = [
   {
     name: "Adam Bomb Squad",
+    mark: "ABS",
     detail: "The Hundreds’ digital collectible. The site is gone.",
+    tech: "TypeScript, React, Next.js, Vercel, AWS, and Sanity.",
   },
   {
     name: "GQ3",
+    mark: "GQ",
     detail:
       "The site for GQ’s first digital-art drop, Issue 001: Change Is Good, in March 2023.",
+    tech: "TypeScript, React, Next.js, Vercel, and Webflow.",
   },
   {
     name: "LA Kings",
+    mark: "LA",
     detail:
       "The team’s first commemorative playoff collectible, in 2022, with Crypto.com.",
+    tech: "TypeScript, React, Next.js, and Vercel.",
   },
 ] as const;
 
 export const roles = [
+  {
+    org: "O Ninho Properties",
+    title: "Software engineer & technology consultant",
+    when: "Mar 2026 – Present",
+    detail:
+      "Lead development of a direct-booking site for a six-unit hospitality property in Fuseta, Portugal. I also manage reservation channels, advise on technology and operations, and coordinate the commercial launch.",
+  },
   {
     org: "Gradle Inc.",
     title: "Senior software engineer",
@@ -173,17 +188,10 @@ export const roles = [
   },
   {
     org: "Long Lost Friends",
-    title: "Head of software development",
-    when: "Feb 2022 – Sep 2023",
+    title: "Senior software engineer, then Head of software development",
+    when: "Sep 2021 – Sep 2023",
     detail:
-      "Led a nine-person engineering team. Staffed engineering and design, chose architectures, and set the workflows between them.",
-  },
-  {
-    org: "Futureverse",
-    title: "Senior full-stack software engineer",
-    when: "Sep 2021 – Jan 2022",
-    detail:
-      "Non-Fungible Labs, later Futureverse. Minting pages, an NFT marketplace, and interactive 3D on the web.",
+      "Started as a senior software engineer and was promoted to Head. Led a nine-person team, and shipped minting pages, a marketplace, and interactive 3D. The first stretch was with Non-Fungible Labs, later Futureverse.",
   },
   {
     org: "Atlassian",
@@ -239,6 +247,9 @@ export const skills = [
   "Rive",
   "Lottie",
   "Spline",
+  "Grok Build",
+  "Claude",
+  "Cursor",
 ] as const;
 
 export const alsoShipped = [
@@ -251,23 +262,19 @@ export const alsoShipped = [
 ] as const;
 
 export const now = {
-  updated: "October 2026",
+  updated: "December 2026",
   items: [
     {
-      label: "Work",
-      text: "I left Gradle after a little over two years on Gradle.com. Right now I’m traveling and working on personal projects, some of them software.",
+      label: "O Ninho Properties",
+      text: "Software engineer and technology consultant for a six-unit hospitality property in Fuseta, Portugal. I am building the direct-booking website, setting up reservation channels across the site, Airbnb, and Booking.com, and advising on technology, operations, and launch.",
     },
     {
-      label: "Motion",
-      text: "The homepage cube carries noise contours on each face. Perlin, simplex, or value noise, cut into lines. It drifts, turns, and you can drag it. Tune, under the cube, opens the controls. The Rive portrait, idle and a hover state, lives in the lab.",
+      label: "Favorite stack",
+      text: "Next.js, React, TypeScript, PostgreSQL, Stripe, Vercel, and Grok Build.",
     },
     {
-      label: "Writing",
-      text: "This site is where finished notes will live. I’ve been journaling privately; the public pieces start small and grow from here.",
-    },
-    {
-      label: "Place",
-      text: "Santa Monica, California.",
+      label: "Independent",
+      text: "Personal software work, including this site: interface engineering, motion, and interactive 3D on the web.",
     },
   ],
 } as const;

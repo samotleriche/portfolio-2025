@@ -34,7 +34,7 @@ export default function Navbar({
         <Link
           href="/"
           aria-label="Home"
-          className="text-ink"
+          className="home-mark text-ink"
           onClick={() => setOpenPath(null)}
         >
           <TLLogo className="size-7" />

@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="w-section py-16 md:py-24">
-      <PageHeader eyebrow="About" title="Seven years in, still building.">
-        Senior software engineer. I care about interfaces with a little craft
-        in them, and about systems other people can change.
+      <PageHeader eyebrow="About" title="Eight years in, still building.">
+        Creative and practical engineer, with deep pre-AI experience and
+        fluency in AI.
       </PageHeader>
 
       <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
@@ -34,17 +34,21 @@ export default function AboutPage() {
         </div>
         <div className="max-w-xl space-y-5 text-lg leading-relaxed text-muted lg:col-span-8">
           <p>
-            I was a senior software engineer at Gradle, where I built Gradle.com,
-            now Develocity. Before that I led engineering at Long Lost Friends,
-            shipped product at Non-Fungible Labs — later Futureverse — and
-            worked as a full-stack engineer at Atlassian, Improving, and
-            Cognizant.
+            I am the software engineer and technology consultant for O Ninho
+            Properties, a six-unit hospitality property in Fuseta, Portugal. I
+            lead the direct-booking site and the reservation channels around it.
           </p>
           <p>
-            The front of the stack is where I like to spend time: React,
-            motion, and the occasional 3D scene. Rive, Lottie, Spline, and
-            Three.js are the tools I reach for when a page should feel like
-            more than a document.
+            Before that I was a senior software engineer at Gradle, where I
+            built Gradle.com, now Develocity. At Long Lost Friends I started as
+            a senior software engineer and was promoted to Head of software
+            development. I also worked as a full-stack engineer at Atlassian,
+            Improving, and Cognizant.
+          </p>
+          <p>
+            I work across the stack, with the focus on UX, UI, and creative
+            experiences. Rive, Lottie, Spline, and Three.js are the tools I
+            reach for when a page should feel like more than a document.
           </p>
           <p>
             I studied information systems at UNM Anderson, and molecular and

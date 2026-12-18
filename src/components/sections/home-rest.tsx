@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ProjectVideo from "@/components/site/project-video";
 import RevealHeading from "@/components/site/heading-reveal";
-import { now, projects, site } from "@/lib/site";
+import ContactForm from "@/components/contact-form";
+import { now, projects } from "@/lib/site";
 import { formatCategory, formatDate } from "@/lib/format";
 import type { BlogListItem } from "@/lib/blog-server";
 
@@ -18,12 +19,12 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
             <RevealHeading
               as="h2"
               inView
-              text="A few public things."
+              text="Recent work."
               className="mt-3 font-serif text-4xl tracking-tight md:text-5xl"
             />
           </div>
           <Link href="/work" className="link-draw hidden text-sm text-muted sm:inline">
-            All of it
+            See all
           </Link>
         </div>
 
@@ -35,6 +36,8 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
             >
               <a
                 href={project.href}
+                target="_blank"
+                rel="noreferrer"
                 className="group grid gap-3 transition-colors md:col-span-8 md:grid-cols-8 md:items-baseline md:gap-6"
               >
                 <span className="text-sm text-faint md:col-span-1">
@@ -62,17 +65,25 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
             </li>
           ))}
         </ol>
+        <div className="mt-10">
+          <Link
+            href="/work"
+            className="btn-fill inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium"
+          >
+            See more
+          </Link>
+        </div>
       </section>
 
       <section className="w-section grid gap-12 border-t border-line py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-4">
           <p className="text-[0.72rem] font-medium tracking-[0.22em] text-accent uppercase">
-            Now
+            In progress
           </p>
           <RevealHeading
             as="h2"
             inView
-            text="What I’m doing."
+            text="Current Projects"
             className="mt-3 font-serif text-4xl tracking-tight"
           />
           <p className="mt-4 text-sm text-faint">Updated {now.updated}</p>
@@ -81,7 +92,7 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
           {now.items.map((item) => (
             <li
               key={item.label}
-              className="grid gap-2 border-t border-line py-5 sm:grid-cols-[7rem_1fr] sm:gap-6"
+              className="grid gap-2 border-t border-line py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
             >
               <span className="text-sm text-accent">{item.label}</span>
               <span className="leading-relaxed text-muted">{item.text}</span>
@@ -89,7 +100,7 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
           ))}
           <li className="border-t border-line pt-5">
             <Link href="/now" className="link-draw text-sm text-ink">
-              The full note
+              View details
             </Link>
           </li>
         </ul>
@@ -133,12 +144,9 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
 
       <section className="w-section border-t border-line py-16 md:py-20">
         <p className="max-w-xl font-serif text-3xl leading-snug tracking-tight md:text-4xl">
-          If you want to talk about a project, or just the work,{" "}
-          <a className="text-accent underline decoration-accent/40 underline-offset-4" href={`mailto:${site.email}`}>
-            write me
-          </a>
-          .
+          If you want to talk about a project, or the work, send a note.
         </p>
+        <ContactForm />
       </section>
     </>
   );
