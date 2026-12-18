@@ -1,6 +1,6 @@
 "use client";
 
-import { useRive, Layout, Fit, Alignment } from "@rive-app/react-webgl2";
+import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 import { useEffect } from "react";
 
 export default function AnimatedAvatar({ engaged = false }: { engaged?: boolean }) {

@@ -22,7 +22,7 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
               className="mt-3 font-serif text-4xl tracking-tight md:text-5xl"
             />
           </div>
-          <Link href="/work" className="hidden text-sm text-muted hover:text-ink sm:inline">
+          <Link href="/work" className="link-draw hidden text-sm text-muted sm:inline">
             All of it
           </Link>
         </div>
@@ -88,7 +88,7 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
             </li>
           ))}
           <li className="border-t border-line pt-5">
-            <Link href="/now" className="text-sm text-ink hover:text-accent">
+            <Link href="/now" className="link-draw text-sm text-ink">
               The full note
             </Link>
           </li>
@@ -125,7 +125,7 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
         )}
         <Link
           href="/blog"
-          className="mt-8 inline-flex text-sm text-ink hover:text-accent"
+          className="link-draw mt-8 inline-flex text-sm text-ink"
         >
           All writing
         </Link>

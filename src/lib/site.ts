@@ -259,7 +259,7 @@ export const now = {
     },
     {
       label: "Motion",
-      text: "The portrait on the homepage is a Rive character with an idle look and a hover state. There’s a second animation in the lab. I want the motion to feel like it belongs to the page.",
+      text: "The homepage cube carries noise contours on each face. Perlin, simplex, or value noise, cut into lines. It drifts, turns, and you can drag it. Tune, under the cube, opens the controls. The Rive portrait, idle and a hover state, lives in the lab.",
     },
     {
       label: "Writing",

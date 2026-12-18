@@ -16,13 +16,13 @@ export default function NotFound() {
         The link may be old, or the note may still be a draft.
       </p>
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-        <Link href="/" className="text-ink hover:text-accent">
+        <Link href="/" className="link-draw text-ink">
           Home
         </Link>
-        <Link href="/work" className="text-ink hover:text-accent">
+        <Link href="/work" className="link-draw text-ink">
           Work
         </Link>
-        <Link href="/blog" className="text-ink hover:text-accent">
+        <Link href="/blog" className="link-draw text-ink">
           Writing
         </Link>
       </div>

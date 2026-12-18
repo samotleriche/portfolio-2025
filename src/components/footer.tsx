@@ -25,7 +25,7 @@ export default function Footer() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-muted transition-colors hover:text-ink"
+              className="link-draw text-muted"
             >
               {link.label}
             </Link>
@@ -34,7 +34,7 @@ export default function Footer() {
             href={site.github}
             target="_blank"
             rel="noreferrer"
-            className="text-muted transition-colors hover:text-ink"
+            className="link-draw text-muted"
           >
             GitHub
           </a>
@@ -42,26 +42,26 @@ export default function Footer() {
             href={site.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="text-muted transition-colors hover:text-ink"
+            className="link-draw text-muted"
           >
             LinkedIn
           </a>
           <a
             href={site.resume}
             download="Tomas-Leriche-Resume.pdf"
-            className="text-muted transition-colors hover:text-ink"
+            className="link-draw text-muted"
           >
             Resume
           </a>
           <a
             href={`mailto:${site.email}`}
-            className="text-muted transition-colors hover:text-ink"
+            className="link-draw text-muted"
           >
             Email
           </a>
           <a
             href="/feed.xml"
-            className="text-muted transition-colors hover:text-ink"
+            className="link-draw text-muted"
           >
             RSS
           </a>
