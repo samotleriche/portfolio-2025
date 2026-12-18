@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
 import RevealHeading from "@/components/site/heading-reveal";
-import { projects } from "@/lib/site";
+import { honorableMentions, projects } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected work by Tomas Leriche, including Gradle.com, Paragons, and a Three.js portfolio.",
+    "Selected work by Tomas Leriche, including Develocity, Moodies, and Ghosts of the Deep.",
 };
 
 export default function WorkPage() {
@@ -23,7 +23,9 @@ export default function WorkPage() {
             key={project.name}
             className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-8 md:py-16"
           >
-            <p className="text-sm text-faint md:col-span-2">0{index + 1}</p>
+            <p className="text-sm text-faint md:col-span-2">
+              {String(index + 1).padStart(2, "0")}
+            </p>
             <div className="md:col-span-10">
               <RevealHeading
                 as="h2"
@@ -35,6 +37,22 @@ export default function WorkPage() {
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
                 {project.summary}
               </p>
+              {project.tech || project.practice ? (
+                <dl className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed">
+                  {project.tech ? (
+                    <div>
+                      <dt className="text-faint">Technology</dt>
+                      <dd className="mt-1 text-muted">{project.tech}</dd>
+                    </div>
+                  ) : null}
+                  {project.practice ? (
+                    <div>
+                      <dt className="text-faint">Planning</dt>
+                      <dd className="mt-1 text-muted">{project.practice}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
               <a
                 href={project.href}
                 target="_blank"
@@ -48,6 +66,21 @@ export default function WorkPage() {
           </article>
         ))}
       </div>
+
+      <section className="border-t border-line py-12 md:py-16">
+        <h2 className="font-serif text-3xl tracking-tight">Honorable mentions</h2>
+        <p className="mt-3 max-w-xl text-muted">
+          These shipped. The sites are gone, so there is nothing to link.
+        </p>
+        <ul className="mt-8">
+          {honorableMentions.map((item) => (
+            <li key={item.name} className="border-t border-line py-5">
+              <p className="text-ink">{item.name}</p>
+              <p className="mt-1 max-w-2xl text-muted">{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

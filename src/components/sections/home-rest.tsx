@@ -27,7 +27,7 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
         </div>
 
         <ol className="mt-10 divide-y divide-line border-y border-line">
-          {projects.map((project, index) => (
+          {projects.filter((project) => project.featured).map((project, index) => (
             <li key={project.name}>
               <a
                 href={project.href}

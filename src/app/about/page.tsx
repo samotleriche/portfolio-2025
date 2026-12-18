@@ -34,8 +34,8 @@ export default function AboutPage() {
         </div>
         <div className="max-w-xl space-y-5 text-lg leading-relaxed text-muted lg:col-span-8">
           <p>
-            I was a senior software engineer at Gradle, where I built the new
-            Gradle.com. Before that I led engineering at Long Lost Friends,
+            I was a senior software engineer at Gradle, where I built Gradle.com,
+            now Develocity. Before that I led engineering at Long Lost Friends,
             shipped product at Non-Fungible Labs — later Futureverse — and
             worked as a full-stack engineer at Atlassian, Improving, and
             Cognizant.
