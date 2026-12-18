@@ -67,12 +67,12 @@ export async function sendContact(
 
   try {
     const sql = getSql();
-    const recent = await sql`
+    const recent = (await sql`
       SELECT count(*)::int AS count
       FROM contact_requests
       WHERE ip_hash = ${ipHash}
         AND created_at > now() - interval '1 hour'
-    `;
+    `) as { count: number }[];
     const count = Number(recent[0]?.count ?? 0);
     if (count >= HOUR_LIMIT) {
       return {
