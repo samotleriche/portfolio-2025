@@ -107,7 +107,7 @@ export default function CubeControls({
                     onClick={() => setNoise(kind)}
                     className={
                       active
-                        ? "rounded-full bg-accent px-2 py-1.5 text-sm text-accent-ink"
+                        ? "btn-fill rounded-full px-2 py-1.5 text-sm font-medium"
                         : "btn-line rounded-full border border-line px-2 py-1.5 text-sm text-ink"
                     }
                   >

@@ -14,12 +14,12 @@ export type CubeSettings = {
 
 export const cubeDefaults: CubeSettings = {
   noise: "perlin",
-  scale: 3.8,
-  frequency: 17.9,
-  threshold: 0.53,
-  speed: 1.33,
-  spin: 0.3,
-  size: 1.54,
+  scale: 2.2,
+  frequency: 20.2,
+  threshold: 0.37,
+  speed: 0.74,
+  spin: 0.21,
+  size: 1.56,
 };
 
 export const CUBE_SETTINGS_KEY = "cube-contours";
