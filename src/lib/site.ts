@@ -24,6 +24,8 @@ type Project = {
   tech?: string;
   practice?: string;
   featured?: boolean;
+  video?: string;
+  poster?: string;
 };
 
 export const projects: readonly Project[] = [
@@ -38,6 +40,8 @@ export const projects: readonly Project[] = [
     practice:
       "September 2023 to December 2025. I worked with design and marketing on one site, from the Gradle.com launch through the rename to Develocity.",
     featured: true,
+    video: "/work/develocity.webm",
+    poster: "/work/develocity.jpg",
   },
   {
     name: "Moodies",
@@ -50,6 +54,8 @@ export const projects: readonly Project[] = [
     practice:
       "August 2022, at Long Lost Friends. I led engineering: staffed design and engineering, chose the architecture, and ran the pipeline from the portraits to the mint.",
     featured: true,
+    video: "/work/moodies.webm",
+    poster: "/work/moodies.jpg",
   },
   {
     name: "Ghosts of the Deep",
@@ -62,6 +68,8 @@ export const projects: readonly Project[] = [
     practice:
       "Long Lost Friends, 2022 to 2023. I led engineering on the site: staffed the team, chose the architecture, and kept design and development on one pipeline.",
     featured: true,
+    video: "/work/ghosts.webm",
+    poster: "/work/ghosts.jpg",
   },
   {
     name: "Ambush",
@@ -74,6 +82,8 @@ export const projects: readonly Project[] = [
     practice:
       "Long Lost Friends, 2022 to 2023. I staffed design and engineering, chose the architecture, and ran the pipeline that shipped the site.",
     featured: true,
+    video: "/work/ambush.webm",
+    poster: "/work/ambush.jpg",
   },
   {
     name: "Cloud Niners",
@@ -85,6 +95,8 @@ export const projects: readonly Project[] = [
     tech: "Next.js. The artwork was made in Unreal Engine.",
     practice:
       "The published flight path dates development to January through April 2022. At Long Lost Friends I led engineering, staffed design and engineering, and set the pipeline for the site.",
+    video: "/work/cloud-niners.webm",
+    poster: "/work/cloud-niners.jpg",
   },
   {
     name: "Paragons",
@@ -93,6 +105,8 @@ export const projects: readonly Project[] = [
     blurb: "A Web3 product from Non-Fungible Labs.",
     summary:
       "Paragons came out of Non-Fungible Labs, later acquired by Futureverse. I worked on the product and the architecture underneath it: minting pages, an NFT marketplace, and interactive 3D on the web.",
+    video: "/work/paragons.webm",
+    poster: "/work/paragons.jpg",
   },
   {
     name: "Vandalz",
@@ -104,6 +118,8 @@ export const projects: readonly Project[] = [
     tech: "Next.js.",
     practice:
       "June 2022. I led engineering at Long Lost Friends: staffed design and engineering, chose the architecture, and ran the pipeline through the mint.",
+    video: "/work/vandalz.webm",
+    poster: "/work/vandalz.jpg",
   },
   {
     name: "Meta Rica",
@@ -115,6 +131,8 @@ export const projects: readonly Project[] = [
     tech: "Next.js.",
     practice:
       "Long Lost Friends, 2022 to 2023. I led engineering on the site, chose the architecture, and kept design and development on one pipeline.",
+    video: "/work/meta-rica.webm",
+    poster: "/work/meta-rica.jpg",
   },
   {
     name: "3D portfolio",
@@ -123,6 +141,8 @@ export const projects: readonly Project[] = [
     blurb: "An earlier site, built to learn Three.js in public.",
     summary:
       "Before this site I made a portfolio as a 3D scene. It was a place to try Three.js where someone else could actually see it.",
+    video: "/work/three-d.webm",
+    poster: "/work/three-d.jpg",
   },
 ];
 

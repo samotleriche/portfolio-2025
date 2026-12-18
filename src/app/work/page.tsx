@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/site/page-header";
+import ProjectVideo from "@/components/site/project-video";
 import RevealHeading from "@/components/site/heading-reveal";
 import { honorableMentions, projects } from "@/lib/site";
 
@@ -21,24 +22,24 @@ export default function WorkPage() {
         {projects.map((project, index) => (
           <article
             key={project.name}
-            className="grid gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-8 md:py-16"
+            className="grid items-start gap-8 border-t border-line py-12 md:grid-cols-2 md:gap-12 md:py-16"
           >
-            <p className="text-sm text-faint md:col-span-2">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <div className="md:col-span-10">
+            <div>
+              <p className="text-sm text-faint">
+                {String(index + 1).padStart(2, "0")}
+              </p>
               <RevealHeading
                 as="h2"
                 inView
                 text={project.name}
-                className="font-serif text-4xl tracking-tight md:text-6xl"
+                className="mt-3 font-serif text-4xl tracking-tight md:text-5xl"
               />
               <p className="mt-3 text-sm text-accent">{project.role}</p>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+              <p className="mt-6 text-lg leading-relaxed text-muted">
                 {project.summary}
               </p>
               {project.tech || project.practice ? (
-                <dl className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed">
+                <dl className="mt-6 space-y-4 text-sm leading-relaxed">
                   {project.tech ? (
                     <div>
                       <dt className="text-faint">Technology</dt>
@@ -63,6 +64,13 @@ export default function WorkPage() {
                 <ArrowUpRight className="size-4" />
               </a>
             </div>
+            {project.video && project.poster ? (
+              <ProjectVideo
+                src={project.video}
+                poster={project.poster}
+                label={`Scroll through ${project.name}`}
+              />
+            ) : null}
           </article>
         ))}
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import ProjectVideo from "@/components/site/project-video";
 import RevealHeading from "@/components/site/heading-reveal";
 import { now, projects, site } from "@/lib/site";
 import { formatCategory, formatDate } from "@/lib/format";
@@ -28,23 +29,36 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
 
         <ol className="mt-10 divide-y divide-line border-y border-line">
           {projects.filter((project) => project.featured).map((project, index) => (
-            <li key={project.name}>
+            <li
+              key={project.name}
+              className="grid items-center gap-4 py-6 md:grid-cols-12 md:gap-6"
+            >
               <a
                 href={project.href}
-                className="group grid gap-3 py-7 transition-colors md:grid-cols-12 md:items-baseline md:gap-6"
+                className="group grid gap-3 transition-colors md:col-span-8 md:grid-cols-8 md:items-baseline md:gap-6"
               >
                 <span className="text-sm text-faint md:col-span-1">
                   0{index + 1}
                 </span>
-                <span className="font-serif text-3xl tracking-tight text-ink md:col-span-4">
+                <span className="font-serif text-3xl tracking-tight text-ink md:col-span-3">
                   {project.name}
                 </span>
-                <span className="text-muted md:col-span-5">{project.blurb}</span>
-                <span className="inline-flex items-center gap-1 text-sm text-faint transition-colors group-hover:text-accent md:col-span-2 md:justify-end">
+                <span className="text-muted md:col-span-3">{project.blurb}</span>
+                <span className="inline-flex items-center gap-1 text-sm text-faint transition-colors group-hover:text-accent md:col-span-1 md:justify-end">
                   Visit
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </a>
+              {project.video && project.poster ? (
+                <div className="md:col-span-4">
+                  <ProjectVideo
+                    size="compact"
+                    src={project.video}
+                    poster={project.poster}
+                    label={`Scroll through ${project.name}`}
+                  />
+                </div>
+              ) : null}
             </li>
           ))}
         </ol>
