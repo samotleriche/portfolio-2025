@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="w-section py-12 md:py-20">
       <div className="mx-auto grid w-full max-w-[42rem] lg:max-w-5xl lg:grid-cols-[minmax(0,42rem)_13rem] lg:gap-x-14">
         <div>
-          <Link href="/blog" className="text-sm text-muted hover:text-ink">
+          <Link href="/blog" className="link-draw text-sm text-muted">
             ← Writing
           </Link>
 
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: Props) {
                   >
                     <a
                       href={`#${heading.id}`}
-                      className="text-sm leading-snug text-muted hover:text-ink"
+                      className="link-draw text-sm leading-snug text-muted"
                     >
                       {heading.text}
                     </a>

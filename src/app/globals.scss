@@ -232,20 +232,6 @@ body {
   }
 }
 
-@keyframes avatar-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.avatar-float {
-  animation: avatar-float 8s ease-in-out infinite;
-}
-
 @keyframes reveal-rise {
   from {
     opacity: 0;
@@ -299,21 +285,150 @@ body {
   }
 }
 
-.avatar-glow {
-  background: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 40%),
-    var(--glow-strong),
-    transparent 68%
+@property --tune-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.tune-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.12rem 0.7rem;
+  color: var(--ink);
+  isolation: isolate;
+  vertical-align: baseline;
+  transition: background-color 0.2s ease;
+}
+
+.tune-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--tune-angle),
+    #3dce6a,
+    #2ec8c0,
+    #3a6bff,
+    #b44bd4,
+    #f24b7a,
+    #3dce6a
   );
+  pointer-events: none;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: tune-spin 7s linear infinite;
+}
+
+.tune-ring:hover,
+.tune-ring[aria-expanded="true"] {
+  background: var(--accent-soft);
+}
+
+.tune-ring:hover::before,
+.tune-ring[aria-expanded="true"]::before {
+  animation-duration: 2.2s;
+}
+
+.link-draw {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  bottom: -0.14em;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s ease;
+}
+
+.link-draw:hover {
+  color: var(--ink);
+}
+
+a.link-draw.text-ink:hover {
+  color: var(--accent);
+}
+
+.link-draw:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-fill {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-fill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px var(--glow-strong);
+}
+
+.btn-line {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-line:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.cube-field {
+  background:
+    radial-gradient(
+      ellipse 70% 64% at var(--mx, 48%) var(--my, 56%),
+      rgba(64, 150, 146, 0.34),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 56% 50% at calc(var(--mx, 48%) + 16%) calc(var(--my, 56%) - 8%),
+      rgba(176, 58, 108, 0.28),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 88% 80% at 50% 58%,
+      var(--glow-strong),
+      transparent 70%
+    );
+  filter: blur(12px);
+}
+
+@keyframes tune-spin {
+  to {
+    --tune-angle: 360deg;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar-float {
-    animation: none;
-  }
-
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+
+  .tune-ring::before,
+  .tune-ring:hover::before,
+  .tune-ring[aria-expanded="true"]::before {
+    animation: none;
+  }
+
+  .btn-fill:hover {
+    transform: none;
   }
 }

@@ -64,7 +64,7 @@ export default function WritingList({ posts }: { posts: WritingPost[] }) {
                 className={`rounded-full px-3 py-1.5 text-sm capitalize transition-colors ${
                   selected
                     ? "bg-accent text-accent-ink"
-                    : "text-muted hover:text-ink"
+                    : "text-muted hover:bg-accent-soft hover:text-ink"
                 }`}
               >
                 {item === "all" ? "All" : formatCategory(item)}

@@ -26,11 +26,11 @@ export default function Error({
         <button
           type="button"
           onClick={reset}
-          className="rounded-full bg-accent px-4 py-2 text-accent-ink"
+          className="btn-fill rounded-full bg-accent px-4 py-2 text-accent-ink"
         >
           Try again
         </button>
-        <Link href="/blog" className="px-2 py-2 text-muted hover:text-ink">
+        <Link href="/blog" className="link-draw px-2 py-2 text-muted">
           All writing
         </Link>
       </div>

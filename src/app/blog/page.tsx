@@ -30,7 +30,7 @@ export default function BlogPage() {
           Notes on software, motion, and whatever is worth keeping. I publish a
           piece when it’s finished.
         </PageHeader>
-        <Link href="/feed.xml" className="text-sm text-muted hover:text-ink">
+        <Link href="/feed.xml" className="link-draw text-sm text-muted">
           RSS
         </Link>
       </div>

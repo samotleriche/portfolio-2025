@@ -58,7 +58,7 @@ export default function WorkPage() {
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm text-ink hover:text-accent"
+                className="link-draw mt-6 inline-flex items-center gap-1.5 text-sm text-ink"
               >
                 {project.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 <ArrowUpRight className="size-4" />

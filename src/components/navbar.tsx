@@ -49,7 +49,7 @@ export default function Navbar({
                 href={link.href}
                 className={clsx(
                   "relative text-sm transition-colors",
-                  active ? "text-ink" : "text-muted hover:text-ink"
+                  active ? "text-ink" : "link-draw text-muted"
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -67,7 +67,7 @@ export default function Navbar({
           <ThemeToggle initialTheme={initialTheme} />
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-full border border-line text-ink"
+            className="btn-line grid size-9 place-items-center rounded-full border border-line text-ink"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpenPath(open ? null : pathname)}
@@ -87,7 +87,7 @@ export default function Navbar({
                 onClick={() => setOpenPath(null)}
                 className={clsx(
                   "rounded-xl px-3 py-3 font-serif text-3xl tracking-tight",
-                  isActive(pathname, link.href) ? "text-ink" : "text-muted"
+                  isActive(pathname, link.href) ? "text-ink" : "link-draw text-muted"
                 )}
               >
                 {link.label}

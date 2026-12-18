@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 
 export default function RiveFrame({
@@ -9,7 +10,7 @@ export default function RiveFrame({
   src: string;
   stateMachine?: string;
 }) {
-  const { RiveComponent } = useRive({
+  const { rive, RiveComponent } = useRive({
     src,
     stateMachine,
     autoplay: true,
@@ -18,6 +19,10 @@ export default function RiveFrame({
       alignment: Alignment.Center,
     }),
   });
+
+  useEffect(() => {
+    rive?.resizeDrawingSurfaceToCanvas();
+  }, [rive]);
 
   return <RiveComponent style={{ width: "100%", height: "100%" }} />;
 }
