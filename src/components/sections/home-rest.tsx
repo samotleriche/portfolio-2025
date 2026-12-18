@@ -38,18 +38,20 @@ export default function HomeRest({ latest }: { latest: BlogListItem | null }) {
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group grid gap-3 transition-colors md:col-span-8 md:grid-cols-8 md:items-baseline md:gap-6"
+                className="group grid gap-3 transition-colors md:col-span-8 md:grid-cols-8 md:items-center md:gap-6"
               >
-                <span className="text-sm text-faint md:col-span-1">
+                <span className="inline-block origin-left text-sm text-faint transition duration-200 group-hover:scale-125 group-hover:text-accent group-focus-visible:scale-125 group-focus-visible:text-accent md:col-span-1">
                   0{index + 1}
                 </span>
-                <span className="font-serif text-3xl tracking-tight text-ink md:col-span-3">
+                <span className="font-serif text-3xl tracking-tight text-ink transition-colors group-hover:text-accent group-focus-visible:text-accent md:col-span-3">
                   {project.name}
                 </span>
-                <span className="text-muted md:col-span-3">{project.blurb}</span>
-                <span className="inline-flex items-center gap-1 text-sm text-faint transition-colors group-hover:text-accent md:col-span-1 md:justify-end">
+                <span className="text-muted transition-colors group-hover:text-ink group-focus-visible:text-ink md:col-span-3">
+                  {project.blurb}
+                </span>
+                <span className="inline-flex items-center gap-1 text-sm text-faint transition-colors group-hover:text-accent group-focus-visible:text-accent md:col-span-1 md:justify-end">
                   Visit
-                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5" />
                 </span>
               </a>
               {project.video && project.poster ? (
