@@ -30,6 +30,18 @@ type Project = {
 
 export const projects: readonly Project[] = [
   {
+    name: "Gugli Gallery",
+    href: "https://gugli-gallery.vercel.app/wall",
+    role: "Creative direction, photography, and web development",
+    blurb: "I documented Laurent Gugli’s work and built his online gallery.",
+    summary:
+      "I photographed, measured, and catalogued Laurent Gugli’s paintings, drawings, and painted objects. I led the creative direction and built the entire site, including an interactive gallery wall where you can arrange the work by color or size, look closer at a piece, and save your favorites.",
+    tech: "TypeScript, React, Next.js, Cloudflare R2, and Vercel.",
+    featured: true,
+    video: "/work/gugli.webm",
+    poster: "/work/gugli.jpg",
+  },
+  {
     name: "Develocity",
     href: "https://develocity.ai",
     role: "Senior software engineer",
