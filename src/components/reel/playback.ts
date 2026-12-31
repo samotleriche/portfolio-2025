@@ -1,6 +1,7 @@
 /**
  * Decides which recording plays. One at a time: the project on screen, or in
- * the hero the cube being pointed at, or else each cube in turn.
+ * the hero the cube being pointed at, or else each project of the lineup in
+ * turn. Cubes outside the lineup only play, and only load, when pointed at.
  */
 
 /** Seconds a cube plays before the next one takes over. */
@@ -53,7 +54,7 @@ type Moment = {
   lining: boolean;
 };
 
-export function createPlayback(players: Player[]) {
+export function createPlayback(players: Player[], lineup: number) {
   /** How far each cube has faded from its still to its recording. */
   const reveal = players.map(() => 0);
   const retry = players.map(() => 0);
@@ -63,6 +64,7 @@ export function createPlayback(players: Player[]) {
   let hovered: number | null = null;
   let arrivedBefore: number | null = null;
   let turn = 0;
+  let last = 0;
   let played = 0;
   let waited = 0;
   let clock = 0;
@@ -108,9 +110,10 @@ export function createPlayback(players: Player[]) {
       if (floating && hovered !== null) {
         // The turn moves with the pointer, so leaving a cube doesn't cut it off.
         turn = hovered;
+        if (hovered < lineup) last = hovered;
         played = waited = 0;
       } else if (floating && (played > TURN || waited > PATIENCE)) {
-        turn = (turn + 1) % players.length;
+        turn = last = (last + 1) % lineup;
         played = waited = 0;
       }
       // The first project starts rolling as the cubes line up behind it.

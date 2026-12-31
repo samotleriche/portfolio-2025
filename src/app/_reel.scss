@@ -304,6 +304,10 @@
     pointer-events: none;
   }
 
+  .cube[hidden] {
+    display: none;
+  }
+
   .hero .cube {
     cursor: pointer;
     pointer-events: auto;

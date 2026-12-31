@@ -31,7 +31,7 @@ const f = (x: number, y: number, z: number, size: number, pitch: number, yaw: nu
 const layouts = {
   hero: {
     wide: [
-      f(0, 1.04, 1.3, 1, -16, 28),
+      f(0, 0.98, 1.3, 1, -16, 28),
       f(-0.46, -0.98, -1.3, 1, 14, 32),
       f(1.13, 0.04, 1.4, 1, -14, -30),
       f(0.62, 1.04, -1.4, 1, -16, -24),
@@ -62,6 +62,18 @@ const layouts = {
     ],
   },
 };
+
+/**
+ * The other projects, on screens with room for them: smaller and further back.
+ * They aren't part of the lineup, so on scroll they drift off along `out`.
+ */
+const company: { place: Float; out: [number, number]; from: number }[] = [
+  { place: f(0.74, -1.14, -2.6, 0.6, 14, -26), out: [0.35, -0.7], from: 1700 },
+  { place: f(-0.36, 1.26, -2.4, 0.58, -14, 26), out: [-0.4, 0.6], from: 1700 },
+  { place: f(1.24, 1.08, -2.2, 0.7, -14, -28), out: [0.7, 0.5], from: 1200 },
+  { place: f(0.02, -1.12, -2.8, 0.58, 14, 18), out: [-0.1, -0.7], from: 1200 },
+  { place: f(1.24, -0.7, -2.4, 0.66, 12, -32), out: [0.8, -0.2], from: 1200 },
+];
 
 export type Ground = number | "house" | "theme";
 
@@ -137,15 +149,18 @@ function uncover(cube: Cube, t: number, reveal: number) {
 export function mountCubes({ show, pin, close, onGround, starts, isPaused }: Options) {
   const read = (host: Element) =>
     [...host.querySelectorAll<HTMLElement>("[data-cube]")].map(readCube);
-  const cubes = read(pin);
+  const everyone = read(pin);
+  const cubes = everyone.filter(({ root }) => !("extra" in root.dataset));
+  const extras = everyone.filter(({ root }) => "extra" in root.dataset);
   const closing = read(close);
   const playback = createPlayback(
-    cubes.map(({ root }, i) => ({
+    [...cubes, ...extras].map(({ root }, i) => ({
       root,
       video: root.querySelector("video")!,
       canvas: root.querySelector("canvas")!,
-      start: starts[i],
-    }))
+      start: starts[i] ?? 0,
+    })),
+    cubes.length
   );
   const linesOf = (host: Element) => [...host.querySelectorAll<HTMLElement>("[data-name] > span")];
   const lines = linesOf(pin);
@@ -197,7 +212,11 @@ export function mountCubes({ show, pin, close, onGround, starts, isPaused }: Opt
       host.style.setProperty("--cell", `${cell}px`);
       host.style.setProperty("--lens", `${perspective}px`);
     }
-    for (const cube of [...cubes, ...closing]) cube.formed = -1;
+    for (const cube of [...everyone, ...closing]) cube.formed = -1;
+    extras.forEach(({ root }, i) => {
+      root.hidden = vw <= vh || vw < company[i].from;
+      root.style.setProperty("--unit", `${cell}px`);
+    });
   }
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -300,6 +319,28 @@ export function mountCubes({ show, pin, close, onGround, starts, isPaused }: Opt
         );
       });
     }
+
+    const gone = ease(lined / 0.6);
+    extras.forEach((cube, i) => {
+      if (cube.root.hidden) return;
+      cube.root.style.visibility = gone === 1 ? "hidden" : "visible";
+      if (gone === 1) return;
+      const { place, out } = company[i];
+      // Only the one on the right sits above small print; the other low one is beside it.
+      const pose = float(place, i + 7, name, place.x > 1 ? footTop : undefined);
+      const enter = 1 - Math.pow(1 - clamp((born - 0.6 - i * 0.09) / 0.9), 4);
+      form(cube, 0, cell, cell);
+      uncover(cube, 0, playback.reveal[cubes.length + i]);
+      put(
+        cube,
+        pose.x + out[0] * gone * vw,
+        pose.y + out[1] * gone * vh,
+        pose.z,
+        pose.pitch,
+        pose.yaw + out[0] * gone * 90,
+        ((pose.scale * unit) / cell) * enter
+      );
+    });
 
     if (shown + vh > closeTop) {
       closing.forEach((cube, i) => {

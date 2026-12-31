@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Pause, Play } from "lucide-react";
 import ContactForm from "@/components/contact-form";
 import { nameWidth } from "@/lib/format";
@@ -11,10 +12,12 @@ import { projects, site, type Project } from "@/lib/site";
 import { mountCubes, type Ground } from "./cubes";
 
 const stops = projects.filter((project) => project.featured);
+const others = projects.filter((project) => !project.featured);
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function Reel({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const show = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLOListElement>(null);
@@ -89,6 +92,9 @@ export default function Reel({ children }: { children: ReactNode }) {
                     videos.current[index] = element;
                   }}
                 />
+              ))}
+              {others.map((project) => (
+                <Cube key={project.slug} project={project} extra onClick={() => router.push(`/work/${project.slug}`)} />
               ))}
             </div>
             <div data-foot className="hero-foot">
@@ -169,13 +175,16 @@ export default function Reel({ children }: { children: ReactNode }) {
   );
 }
 
-/** Decorative: the same projects are listed, linked and focusable in the stage. */
+/** Decorative: the same projects are listed, linked and focusable further down. */
 function Cube({
   project,
   video,
+  extra = false,
   onClick,
 }: {
   project: Project;
+  /** Not in the lineup, and hidden until the script finds room for it. */
+  extra?: boolean;
   video?: (element: HTMLVideoElement | null) => void;
   onClick?: () => void;
 }) {
@@ -186,15 +195,23 @@ function Cube({
     </div>
   );
   return (
-    <div data-cube className="cube" style={groundVars(project)} onClick={onClick} aria-hidden>
+    <div
+      data-cube
+      data-extra={extra || undefined}
+      hidden={extra}
+      className="cube"
+      style={groundVars(project)}
+      onClick={onClick}
+      aria-hidden
+    >
       {face("left")}
       {face("right")}
       {face("top")}
       {face("bottom")}
       <div data-part="film" className="face film">
-        {video ? (
+        {video || extra ? (
           <>
-            <Image src={project.poster!} alt="" fill sizes="(min-width: 768px) 64vw, 88vw" />
+            <Image src={project.poster!} alt="" fill sizes={extra ? "280px" : "(min-width: 768px) 64vw, 88vw"} />
             <video ref={video} src={project.video} muted loop playsInline preload="none" tabIndex={-1} />
             <canvas />
           </>
