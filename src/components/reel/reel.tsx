@@ -20,7 +20,6 @@ export default function Reel({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLOListElement>(null);
   const close = useRef<HTMLElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const arrived = useRef<number | null>(null);
   const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
   const [live, setLive] = useState(false);
@@ -38,13 +37,6 @@ export default function Reel({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!live) return wearByPosition(stage.current!, close.current!);
 
-    const play = () => {
-      const index = arrived.current;
-      if (index === null || pausedRef.current) return;
-      // A refused play (low power mode, a sleeping tab) is retried on the next
-      // tap or when the tab wakes, instead of leaving a frozen frame.
-      videos.current[index]?.play().catch(() => {});
-    };
     const unmount = mountCubes({
       show: show.current!,
       pin: pin.current!,
@@ -54,29 +46,15 @@ export default function Reel({ children }: { children: ReactNode }) {
         setGround(next);
         wearGround(next === "theme" ? null : next === "house" ? house : stops[next]);
       },
-      onArrive: (index) => {
-        arrived.current = index;
-        videos.current.forEach((video, i) => {
-          if (!video || i === index) return;
-          video.pause();
-        });
-        const video = index === null ? null : videos.current[index];
-        if (!video) return;
-        video.currentTime = 0;
-        play();
-      },
+      starts: stops.map((project) => project.videoStart ?? 0),
     });
     // Fetch the recordings once the page is up, so each is ready on arrival.
     const warm = setTimeout(() => {
       for (const video of videos.current) if (video) video.preload = "auto";
     }, 1200);
-    addEventListener("pointerdown", play);
-    document.addEventListener("visibilitychange", play);
     return () => {
       unmount();
       clearTimeout(warm);
-      removeEventListener("pointerdown", play);
-      document.removeEventListener("visibilitychange", play);
     };
   }, [live]);
 
@@ -89,9 +67,6 @@ export default function Reel({ children }: { children: ReactNode }) {
   function togglePause() {
     pausedRef.current = !paused;
     setPaused(!paused);
-    const video = arrived.current === null ? null : videos.current[arrived.current];
-    if (pausedRef.current) video?.pause();
-    else video?.play().catch(() => {});
   }
 
   return (
@@ -218,7 +193,11 @@ function Cube({
       {face("bottom")}
       <div data-part="film" className="face film">
         {video ? (
-          <video ref={video} src={project.video} poster={project.poster} muted loop playsInline preload="none" tabIndex={-1} />
+          <>
+            <Image src={project.poster!} alt="" fill sizes="(min-width: 768px) 64vw, 88vw" />
+            <video ref={video} src={project.video} muted loop playsInline preload="none" tabIndex={-1} />
+            <canvas />
+          </>
         ) : null}
       </div>
       {face("still")}

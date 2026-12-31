@@ -123,10 +123,17 @@
     left: calc(var(--unit) * -0.914285);
     width: calc(var(--unit) * 1.82857);
 
+    /* The recording plays unseen; its frames are painted on the canvas. */
     video {
+      visibility: hidden;
+    }
+
+    video,
+    canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
     }
   }
 }
@@ -299,6 +306,12 @@
 
   .hero .cube {
     cursor: pointer;
+    pointer-events: auto;
+  }
+
+  /* So cubes behind the sheet of letters can still be pointed at. */
+  .hero .space {
+    pointer-events: none;
   }
 
   .stop {

@@ -4,6 +4,8 @@
  * drift against anything else. Only transforms change while scrolling.
  */
 
+import { createPlayback } from "./playback";
+
 /** Proportions of the recordings. */
 export const FRAME = 1280 / 700;
 
@@ -29,7 +31,7 @@ const f = (x: number, y: number, z: number, size: number, pitch: number, yaw: nu
 const layouts = {
   hero: {
     wide: [
-      f(0, 1.1, 1.3, 1, -16, 28),
+      f(0, 1.04, 1.3, 1, -16, 28),
       f(-0.46, -0.98, -1.3, 1, 14, 32),
       f(1.13, 0.04, 1.4, 1, -14, -30),
       f(0.62, 1.04, -1.4, 1, -16, -24),
@@ -68,8 +70,8 @@ type Options = {
   pin: HTMLElement;
   close: HTMLElement;
   onGround: (ground: Ground) => void;
-  /** Called with the project that has just arrived, or null while tied up. */
-  onArrive: (index: number | null) => void;
+  /** Where each recording gets interesting, in seconds, for a cube's short turn. */
+  starts: number[];
   isPaused: () => boolean;
 };
 
@@ -96,6 +98,7 @@ function readCube(root: HTMLElement) {
     film: part("film"), still: part("still"),
     left: part("left"), right: part("right"), top: part("top"), bottom: part("bottom"),
     formed: -1,
+    faded: -1,
   };
 }
 
@@ -115,8 +118,6 @@ function form(cube: Cube, t: number, unit: number, cell: number) {
   // The still lies exactly over the film, so handing over to it shows no seam.
   cube.still.style.transform = `${front} translateZ(0.5px) scale(${k})`;
   cube.still.style.clipPath = cube.film.style.clipPath;
-  cube.still.style.opacity = `${1 - ease(t * 5)}`;
-  cube.still.style.visibility = t > 0.2 ? "hidden" : "visible";
   const half = (wide * unit) / 2;
   cube.right.style.transform = `rotateY(90deg) translateZ(${half}px) scale(${deep * k}, ${k})`;
   cube.left.style.transform = `rotateY(-90deg) translateZ(${half}px) scale(${deep * k}, ${k})`;
@@ -124,11 +125,28 @@ function form(cube: Cube, t: number, unit: number, cell: number) {
   cube.bottom.style.transform = `rotateX(-90deg) translateZ(${unit / 2}px) scale(${wide * k}, ${deep * k})`;
 }
 
-export function mountCubes({ show, pin, close, onGround, onArrive, isPaused }: Options) {
+/** Fades the still off the film: as the cube widens, or while the film plays. */
+function uncover(cube: Cube, t: number, reveal: number) {
+  const opacity = (1 - ease(t * 5)) * (1 - reveal);
+  if (cube.faded === opacity) return;
+  cube.faded = opacity;
+  cube.still.style.opacity = `${opacity}`;
+  cube.still.style.visibility = opacity ? "visible" : "hidden";
+}
+
+export function mountCubes({ show, pin, close, onGround, starts, isPaused }: Options) {
   const read = (host: Element) =>
     [...host.querySelectorAll<HTMLElement>("[data-cube]")].map(readCube);
   const cubes = read(pin);
   const closing = read(close);
+  const playback = createPlayback(
+    cubes.map(({ root }, i) => ({
+      root,
+      video: root.querySelector("video")!,
+      canvas: root.querySelector("canvas")!,
+      start: starts[i],
+    }))
+  );
   const linesOf = (host: Element) => [...host.querySelectorAll<HTMLElement>("[data-name] > span")];
   const lines = linesOf(pin);
   const foot = pin.querySelector<HTMLElement>("[data-foot]")!;
@@ -189,7 +207,6 @@ export function mountCubes({ show, pin, close, onGround, onArrive, isPaused }: O
   let last = performance.now();
   let handle = 0;
   let ground: Ground | undefined;
-  let arrived: number | null | undefined;
 
   function float(place: Float, i: number, around: typeof name, floor = Infinity) {
     const drift = clock * 0.55 + i * 1.9;
@@ -242,8 +259,14 @@ export function mountCubes({ show, pin, close, onGround, onArrive, isPaused }: O
     const next: Ground =
       shown + vh * 0.5 > closeTop || lined < 0.55 ? "house" : leaving > vh * 0.55 ? "theme" : nearest;
     if (next !== ground) onGround((ground = next));
-    const arriving = lined > 0.8 && leaving < vh * 0.7 ? nearest : null;
-    if (arriving !== arrived) onArrive((arrived = arriving));
+    const settled = born > 1.8;
+    playback.update({
+      dt,
+      paused: isPaused(),
+      arrived: lined > 0.8 && leaving < vh * 0.7 ? nearest : null,
+      floating: settled && lined <= 0.08,
+      lining: settled && lined > 0.08 && lined <= 0.8,
+    });
 
     if (leaving < vh * 1.05) {
       // The two lines part like a curtain and leave the stage to the work.
@@ -264,6 +287,7 @@ export function mountCubes({ show, pin, close, onGround, onArrive, isPaused }: O
         const enter = 1 - Math.pow(1 - clamp((born - 0.15 - i * 0.09) / 0.9), 4);
         cube.root.style.visibility = Math.abs(off) > 2.2 && t === 1 ? "hidden" : "visible";
         form(cube, t, unit, cell);
+        uncover(cube, t, playback.reveal[i]);
         put(
           cube,
           mix(pose.x, off * pitch, t),
@@ -301,6 +325,7 @@ export function mountCubes({ show, pin, close, onGround, onArrive, isPaused }: O
 
   return () => {
     cancelAnimationFrame(handle);
+    playback.stop();
     resize.disconnect();
     removeEventListener("pointermove", onPointer);
   };
