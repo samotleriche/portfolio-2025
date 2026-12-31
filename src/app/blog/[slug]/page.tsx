@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
             <RevealHeading
               rule
               text={post.title}
-              className="mt-4 font-serif text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02] font-medium tracking-[-0.03em]"
+              className="mt-4 font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02] font-medium tracking-[-0.03em]"
             />
             <p className="mt-6 text-xl leading-relaxed text-muted">
               {post.description}
@@ -139,7 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <li key={item.slug} className="border-t border-line py-4">
                       <Link
                         href={item.href}
-                        className="font-serif text-2xl tracking-tight hover:text-accent"
+                        className="font-display text-2xl tracking-tight hover:text-accent"
                       >
                         {item.title}
                       </Link>

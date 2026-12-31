@@ -26,7 +26,7 @@ export default function BlogPage() {
   return (
     <div className="w-section py-16 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <PageHeader eyebrow="Notebook" title="Writing">
+        <PageHeader title="Writing">
           Random thoughts and some philosophy.
         </PageHeader>
         <Link href="/feed.xml" className="link-draw text-sm text-muted">

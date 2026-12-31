@@ -14,14 +14,14 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="w-section py-16 md:py-24">
-      <PageHeader eyebrow="About" title="Eight years in, still building.">
+      <PageHeader title="Eight years in, still building.">
         Creative and practical engineer, with deep pre-AI experience and
         fluency in AI.
       </PageHeader>
 
       <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
-          <div className="relative aspect-[4/5] w-full max-w-[13rem] overflow-hidden rounded-2xl bg-surface">
+          <div className="relative aspect-[4/5] w-full max-w-[13rem] overflow-hidden bg-surface">
             <Image
               src={profile}
               alt="Tomas Leriche"
@@ -79,7 +79,7 @@ export default function AboutPage() {
           as="h2"
           inView
           text="Experience"
-          className="font-serif text-3xl tracking-tight"
+          className="font-display text-3xl md:text-5xl"
         />
         <ol className="mt-8">
           {roles.map((role) => (
@@ -106,7 +106,7 @@ export default function AboutPage() {
             as="h2"
             inView
             text="Education"
-            className="font-serif text-3xl tracking-tight"
+            className="font-display text-3xl md:text-5xl"
           />
           <ul className="mt-6 space-y-5">
             {education.map((item) => (
@@ -124,7 +124,7 @@ export default function AboutPage() {
             as="h2"
             inView
             text="Tools"
-            className="font-serif text-3xl tracking-tight"
+            className="font-display text-3xl md:text-5xl"
           />
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
             {skills.map((skill) => (

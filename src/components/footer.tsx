@@ -11,12 +11,11 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="relative z-1">
       <div className="w-section flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between">
         <div className="max-w-sm">
-          <p className="font-serif text-2xl tracking-tight">{site.name}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            {site.role}. {site.location}.
+          <p className="text-sm leading-relaxed text-muted">
+            {site.name}. {site.role}, {site.location}.
           </p>
         </div>
 
@@ -67,7 +66,7 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="w-section border-t border-line py-5 text-xs text-faint">
+      <div className="w-section pb-6 text-sm text-faint">
         © {new Date().getFullYear()} {site.name}
       </div>
     </footer>

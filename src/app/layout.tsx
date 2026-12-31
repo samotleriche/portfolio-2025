@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Anybody, Geist, Geist_Mono } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { cookies } from "next/headers";
 import "./globals.scss";
@@ -18,9 +18,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Its width axis runs from 50% to 150%, which is what the headings animate.
+const anybody = Anybody({
+  variable: "--font-anybody",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const siteUrl = getSiteUrl();
@@ -59,7 +61,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${theme}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${anybody.variable} ${theme}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col antialiased">

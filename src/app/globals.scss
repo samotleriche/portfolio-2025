@@ -1,38 +1,49 @@
 @use "tailwindcss";
+@use "./reel";
+
+@property --bg {
+  syntax: "<color>";
+  initial-value: #10121a;
+  inherits: true;
+}
+
+@property --ink {
+  syntax: "<color>";
+  initial-value: #eef0f7;
+  inherits: true;
+}
 
 :root {
   color-scheme: dark;
-  --h-navbar: 4.25rem;
-  --bg: #161412;
-  --surface: #211e1b;
-  --ink: #ece7df;
-  --muted: #b3aba1;
-  --faint: #8a837a;
-  --line: rgba(236, 231, 223, 0.12);
-  --accent: #d4b483;
-  --accent-ink: #1c1610;
-  --accent-soft: rgba(212, 180, 131, 0.14);
-  --glow: rgba(212, 180, 131, 0.16);
-  --glow-strong: rgba(212, 180, 131, 0.32);
-  --selection: rgba(212, 180, 131, 0.35);
-  --background: var(--bg);
-  --foreground: var(--ink);
+  --h-navbar: 4.75rem;
+  --bg: #10121a;
+  --ink: #eef0f7;
+  --accent: #ff8dbd;
+  --accent-ink: #17120f;
+  --gutter: clamp(1.25rem, 3.4vw, 4rem);
+  transition: --bg 0.65s cubic-bezier(0.3, 0, 0.1, 1), --ink 0.4s linear;
 }
 
 html.light {
   color-scheme: light;
-  --bg: #f3efe7;
-  --surface: #faf7f2;
-  --ink: #1c1916;
-  --muted: #5c564e;
-  --faint: #7d766e;
-  --line: rgba(28, 25, 22, 0.12);
-  --accent: #8d5e32;
-  --accent-ink: #faf7f2;
-  --accent-soft: rgba(141, 94, 50, 0.12);
-  --glow: rgba(141, 94, 50, 0.1);
-  --glow-strong: rgba(141, 94, 50, 0.18);
-  --selection: rgba(141, 94, 50, 0.22);
+  --bg: #e9ecf3;
+  --ink: #11131b;
+  --accent: #2f3bff;
+  --accent-ink: #ffffff;
+}
+
+/* Everything else is mixed from the page's two colours, so nav, forms and
+   rules follow along when a project recolours the page. */
+:root,
+.stop,
+.close {
+  --surface: color-mix(in oklab, var(--ink) 7%, var(--bg));
+  --muted: color-mix(in oklab, var(--ink) 80%, var(--bg));
+  --faint: color-mix(in oklab, var(--ink) 72%, var(--bg));
+  --line: color-mix(in oklab, var(--ink) 22%, var(--bg));
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+  --glow-strong: color-mix(in oklab, var(--accent) 20%, transparent);
+  --selection: color-mix(in oklab, var(--accent) 40%, transparent);
   --background: var(--bg);
   --foreground: var(--ink);
 }
@@ -50,7 +61,7 @@ html.light {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Palatino, serif;
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -71,12 +82,6 @@ html {
 
 body {
   background-color: var(--bg);
-  background-image: radial-gradient(
-    900px 480px at 100% -10%,
-    var(--glow),
-    transparent 62%
-  );
-  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -104,11 +109,19 @@ body {
   h3 {
     text-wrap: balance;
   }
+
+  .font-display {
+    font-weight: 800;
+    font-stretch: 100%;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
 }
 
 @layer utilities {
   .w-section {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    width: 100%;
+    padding-inline: var(--gutter);
   }
 }
 
@@ -126,7 +139,7 @@ body {
   .essay h2,
   .essay h3,
   .essay h4 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.2;
@@ -188,8 +201,6 @@ body {
     border-left: 2px solid var(--accent);
     padding-left: 1rem;
     color: var(--muted);
-    font-family: var(--font-serif);
-    font-style: italic;
     font-size: 1.2rem;
     line-height: 1.55;
   }
@@ -366,123 +377,40 @@ a.link-draw.text-ink:hover {
   transform: scaleX(1);
 }
 
-@property --btn-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
 .btn-fill,
 .btn-line {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    color 0.25s ease,
-    filter 0.25s ease,
-    background-color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-fill {
-  border: 0;
-  background:
-    linear-gradient(
-      120deg,
-      #f3c98a 0%,
-      #ef8a62 24%,
-      #e0568f 48%,
-      #6a6dff 74%,
-      #2ec8c0 100%
-    );
-  color: #1c1610;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 10px 28px rgba(224, 86, 143, 0.28);
-}
-
-.btn-fill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 18%,
-    rgba(255, 255, 255, 0.5) 48%,
-    transparent 74%
-  );
-  transform: translateX(-130%);
-  transition: transform 0.55s ease;
-  pointer-events: none;
-}
-
-.btn-fill:hover {
-  transform: translateY(-2px) scale(1.03);
-  filter: saturate(1.18) brightness(1.04);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 14px 34px rgba(106, 109, 255, 0.32),
-    0 0 28px rgba(46, 200, 192, 0.28);
-}
-
-.btn-fill:hover::after {
-  transform: translateX(130%);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .btn-line {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border-color: var(--line);
   color: var(--ink);
 }
 
-.btn-line::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--btn-angle),
-    #3dce6a,
-    #2ec8c0,
-    #3a6bff,
-    #b44bd4,
-    #f24b7a,
-    #f3c98a,
-    #3dce6a
-  );
-  pointer-events: none;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: btn-spin 8s linear infinite;
+.btn-fill:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .btn-line:hover {
-  transform: translateY(-2px);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.link-solid {
   color: var(--ink);
-  background:
-    linear-gradient(
-      120deg,
-      rgba(243, 201, 138, 0.18),
-      rgba(224, 86, 143, 0.16),
-      rgba(106, 109, 255, 0.16),
-      rgba(46, 200, 192, 0.18)
-    );
-  box-shadow:
-    0 10px 26px rgba(106, 109, 255, 0.18),
-    0 0 22px rgba(224, 86, 143, 0.16);
-}
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 
-.btn-line:hover::before {
-  animation-duration: 2.4s;
-}
-
-@keyframes btn-spin {
-  to {
-    --btn-angle: 360deg;
+  &:hover {
+    text-underline-offset: 0.14em;
   }
 }
 
@@ -550,14 +478,10 @@ a.link-draw.text-ink:hover {
 
   .tune-ring::before,
   .tune-ring:hover::before,
-  .tune-ring[aria-expanded="true"]::before,
-  .btn-line::before,
-  .btn-line:hover::before {
+  .tune-ring[aria-expanded="true"]::before {
     animation: none;
   }
 
-  .btn-fill:hover,
-  .btn-line:hover,
   .home-mark:hover .tl-mark-a,
   .home-mark:focus-visible .tl-mark-a,
   .home-mark:hover .tl-mark-b,
@@ -565,9 +489,9 @@ a.link-draw.text-ink:hover {
     transform: none;
   }
 
-  .btn-fill::after,
-  .btn-fill:hover::after {
-    transform: none;
-    opacity: 0;
-  }
+}
+
+/* A page wearing a project's colours has no light or dark version. */
+html[data-ground="worn"] .theme-toggle {
+  display: none;
 }

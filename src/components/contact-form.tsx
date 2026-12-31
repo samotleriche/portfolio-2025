@@ -19,17 +19,17 @@ export default function ContactForm() {
         </label>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm text-faint">
+        <label className="block text-sm text-ink">
           Name
           <input
             name="name"
             required
             maxLength={80}
             autoComplete="name"
-            className="mt-2 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-ink outline-none"
+            className="mt-2 w-full border-0 border-b-2 border-ink bg-bg px-0 py-2.5 text-lg text-ink outline-none focus:border-accent"
           />
         </label>
-        <label className="block text-sm text-faint">
+        <label className="block text-sm text-ink">
           Email
           <input
             name="email"
@@ -37,11 +37,11 @@ export default function ContactForm() {
             required
             maxLength={160}
             autoComplete="email"
-            className="mt-2 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-ink outline-none"
+            className="mt-2 w-full border-0 border-b-2 border-ink bg-bg px-0 py-2.5 text-lg text-ink outline-none focus:border-accent"
           />
         </label>
       </div>
-      <label className="mt-4 block text-sm text-faint">
+      <label className="mt-4 block text-sm text-ink">
         Message
         <textarea
           name="message"
@@ -49,14 +49,14 @@ export default function ContactForm() {
           minLength={8}
           maxLength={4000}
           rows={5}
-          className="mt-2 w-full resize-y rounded-2xl border border-line bg-surface px-4 py-3 text-base text-ink outline-none"
+          className="mt-2 w-full resize-y border-0 border-b-2 border-ink bg-bg px-0 py-2.5 text-lg text-ink outline-none focus:border-accent"
         />
       </label>
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={pending}
-          className="btn-fill inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium disabled:opacity-60"
+          className="btn-fill inline-flex items-center px-6 py-3 text-base font-medium disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send"}
         </button>

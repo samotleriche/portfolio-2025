@@ -16,7 +16,7 @@ export default function Error({
 
   return (
     <div className="w-section flex min-h-[60vh] flex-col justify-center py-20">
-      <h1 className="font-serif text-4xl tracking-tight">
+      <h1 className="font-display text-4xl tracking-tight">
         The writing didn’t load.
       </h1>
       <p className="mt-4 max-w-md text-muted">

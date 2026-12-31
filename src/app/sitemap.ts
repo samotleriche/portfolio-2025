@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/blog-server";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, projects } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   const paths = [
     "",
     "/work",
+    ...projects.map(({ slug }) => `/work/${slug}`),
     "/about",
     "/blog",
     "/experiments",

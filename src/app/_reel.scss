@@ -1,0 +1,441 @@
+/* The homepage reel, the project pages, and the project index. */
+
+:root {
+  /* Where the front frame of film rests. Mirrors frameBox() in scene.ts. */
+  --film-w: min(64vw, 54svh * 1.82857);
+  --film-top: 11.5svh;
+
+  @media (orientation: portrait) {
+    --film-w: min(88vw, 50svh * 1.82857);
+    --film-top: 20svh;
+  }
+}
+
+.reel,
+.project-top {
+  margin-top: calc(-1 * var(--h-navbar));
+}
+
+.reel {
+  position: relative;
+}
+
+.reel > section,
+.reel-between {
+  position: relative;
+  z-index: 1;
+}
+
+.reel-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Name -------------------------------------------------------------- */
+
+.hero {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--h-navbar) + 0.5rem) var(--gutter) 3rem;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.hero-name,
+.close-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.76;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+
+  span {
+    display: block;
+  }
+}
+
+.hero-name {
+  margin-block: auto;
+
+  /* Each line is set at the size where it fills the measure exactly. */
+  span:nth-child(1) {
+    font-size: min(27.1vw, 43svh);
+    font-stretch: 87.5%;
+  }
+
+  span:nth-child(2) {
+    font-size: min(29.3vw, 46.5svh);
+    font-stretch: 75%;
+  }
+
+  @media (orientation: portrait) {
+    span:nth-child(1) {
+      font-size: 43vw;
+      font-stretch: 50%;
+    }
+
+    span:nth-child(2) {
+      font-size: 42.4vw;
+      font-stretch: 50%;
+    }
+  }
+}
+
+.reel[data-live] [data-type] {
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+
+  p {
+    width: fit-content;
+    max-width: 24rem;
+    background: var(--bg);
+  }
+
+  a {
+    width: fit-content;
+    background: var(--bg);
+    white-space: nowrap;
+  }
+
+  @media (orientation: portrait) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Showcase ----------------------------------------------------------- */
+
+.stop {
+  --bg: var(--own-bg);
+  --ink: var(--own-ink);
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: var(--film-top) var(--gutter) 3rem;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.film-box {
+  position: relative;
+  display: block;
+  width: var(--film-w);
+  aspect-ratio: 1280 / 700;
+  margin-inline: auto;
+  overflow: hidden;
+
+  img,
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.stop-foot {
+  display: grid;
+  align-items: end;
+  gap: 1rem 2rem;
+
+  @media (min-width: 60rem) {
+    grid-template-columns: 1fr 17rem;
+  }
+}
+
+.stop-name {
+  overflow: hidden;
+  padding-top: 0.06em;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10vw, max(3.4rem, 16svh));
+  font-stretch: var(--wdth);
+  font-weight: 900;
+  line-height: 0.8;
+  text-wrap: balance;
+  text-transform: uppercase;
+
+  span {
+    display: block;
+  }
+}
+
+.stop-note {
+  line-height: 1.4;
+
+  a {
+    display: inline-block;
+    margin-top: 0.75rem;
+  }
+}
+
+.reel[data-live] {
+  .reel-canvas {
+    visibility: visible;
+  }
+
+  .stage {
+    height: 540svh;
+  }
+
+  .stage-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .stop {
+    --bg: inherit;
+    --ink: inherit;
+    position: absolute;
+    inset: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  .stop[data-state="on"] {
+    pointer-events: auto;
+  }
+
+  .film-box img {
+    visibility: hidden;
+  }
+
+  .stop-name span {
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.9, 0.15, 1),
+      font-stretch 0.9s cubic-bezier(0.2, 0.9, 0.15, 1);
+  }
+
+  .stop-note {
+    transition: opacity 0.35s ease;
+  }
+
+  .stop:not([data-state="on"]) .stop-note {
+    opacity: 0;
+    transition-duration: 0.12s;
+  }
+
+  .stop[data-state="next"] .stop-name span {
+    font-stretch: 50%;
+    transform: translateY(115%);
+  }
+
+  .stop[data-state="past"] .stop-name span {
+    font-stretch: 50%;
+    transform: translateY(-115%);
+  }
+}
+
+.reel-pause {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 0.5rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  background: var(--bg);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* Sign-off ----------------------------------------------------------- */
+
+.close {
+  display: grid;
+  min-height: 100svh;
+  align-content: space-between;
+  gap: clamp(5rem, 14vw, 18svh);
+  padding: 15svh var(--gutter) 3rem;
+}
+
+.reel:not([data-live]) .close {
+  --bg: var(--own-bg);
+  --ink: var(--own-ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.close-name {
+  font-size: min(26.9vw, 50svh);
+  font-stretch: 62.5%;
+
+  span {
+    display: inline-block;
+  }
+
+  @media (orientation: portrait) {
+    font-size: 67.5vw;
+    font-stretch: 50%;
+
+    span {
+      display: block;
+    }
+  }
+}
+
+.close-body {
+  display: grid;
+  gap: 2rem 4rem;
+
+  @media (min-width: 56rem) {
+    grid-template-columns: 1fr 1.6fr;
+  }
+
+  > p {
+    width: fit-content;
+    max-width: 22rem;
+    height: fit-content;
+    background: var(--bg);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  form {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+  }
+}
+
+/* Index -------------------------------------------------------------- */
+
+.index {
+  position: relative;
+
+  li + li a {
+    border-top: 2px solid var(--line);
+  }
+
+  li a {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-items: baseline;
+    gap: 0.25rem 2rem;
+    padding-block: 1.1rem;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 1fr 19rem;
+    }
+  }
+}
+
+.index-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 6.6vw, 7rem);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+  transition: font-stretch 0.5s cubic-bezier(0.2, 0.9, 0.15, 1), opacity 0.2s;
+}
+
+.index-note {
+  color: var(--muted);
+}
+
+.index [data-on] .index-name {
+  font-stretch: 112%;
+}
+
+.index-preview {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 2rem;
+  z-index: 2;
+  width: min(30vw, 32rem);
+  aspect-ratio: 1280 / 700;
+  overflow: hidden;
+  pointer-events: none;
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.45s cubic-bezier(0.2, 0.9, 0.15, 1);
+
+    &[data-on] {
+      z-index: 1;
+      clip-path: inset(0);
+    }
+  }
+
+  /* Keeps clear of the row being pointed at. */
+  &[data-high] {
+    top: calc(var(--h-navbar) + 1rem);
+    bottom: auto;
+  }
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+/* Project page -------------------------------------------------------- */
+
+.project-top {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: var(--film-top) var(--gutter) 2.25rem;
+}
+
+.project-next {
+  display: block;
+  padding: 5rem var(--gutter) 3rem;
+  background: var(--own-bg);
+  color: var(--own-ink);
+
+  .stop-name {
+    margin-top: 1rem;
+  }
+
+  .stop-name span {
+    transition: font-stretch 0.6s cubic-bezier(0.2, 0.9, 0.15, 1);
+  }
+
+  &:hover .stop-name span {
+    font-stretch: 150%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .index-name,
+  .index-preview video,
+  .project-next .stop-name span {
+    transition: none;
+  }
+}

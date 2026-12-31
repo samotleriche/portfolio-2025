@@ -29,18 +29,18 @@ export default function Navbar({
   const open = openPath === pathname;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-[var(--h-navbar)] border-b border-line bg-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-40 h-[var(--h-navbar)]">
+      <div className="w-section flex h-full items-center justify-between">
         <Link
           href="/"
           aria-label="Home"
-          className="home-mark text-ink"
+          className="home-mark bg-bg p-2 -ml-2 text-ink"
           onClick={() => setOpenPath(null)}
         >
           <TLLogo className="size-7" />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 bg-bg px-4 py-2 -mr-4 md:flex" aria-label="Primary">
           {links.map((link) => {
             const active = isActive(pathname, link.href);
             return (
@@ -49,44 +49,41 @@ export default function Navbar({
                 href={link.href}
                 className={clsx(
                   "relative text-sm transition-colors",
-                  active ? "text-ink" : "link-draw text-muted"
+                  active ? "text-ink underline decoration-2 underline-offset-[0.4em]" : "link-draw text-ink"
                 )}
                 aria-current={active ? "page" : undefined}
               >
                 {link.label}
-                {active ? (
-                  <span className="absolute -bottom-2 left-0 h-px w-full bg-accent" />
-                ) : null}
               </Link>
             );
           })}
           <ThemeToggle initialTheme={initialTheme} />
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="-mr-2 flex items-center gap-2 bg-bg p-2 md:hidden">
           <ThemeToggle initialTheme={initialTheme} />
           <button
             type="button"
-            className="btn-line grid size-9 place-items-center rounded-full border border-line text-ink"
+            className="grid size-9 place-items-center text-ink"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpenPath(open ? null : pathname)}
           >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
 
       {open ? (
-        <div className="border-b border-line bg-bg md:hidden">
-          <nav className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8" aria-label="Mobile">
+        <div className="h-[calc(100svh-var(--h-navbar))] bg-bg md:hidden">
+          <nav className="w-section flex flex-col gap-2 py-8" aria-label="Mobile">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpenPath(null)}
                 className={clsx(
-                  "rounded-xl px-3 py-3 font-serif text-3xl tracking-tight",
+                  "py-1 font-display text-6xl",
                   isActive(pathname, link.href) ? "text-ink" : "link-draw text-muted"
                 )}
               >

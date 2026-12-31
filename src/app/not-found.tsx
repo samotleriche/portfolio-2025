@@ -10,7 +10,7 @@ export default function NotFound() {
       <RevealHeading
         rule
         text="That page isn’t here."
-        className="mt-4 max-w-xl font-serif text-5xl leading-[0.95] tracking-tight md:text-7xl"
+        className="mt-4 max-w-xl font-display text-5xl leading-[0.95] tracking-tight md:text-7xl"
       />
       <p className="mt-6 max-w-md text-lg text-muted">
         The link may be old, or the note may still be a draft.

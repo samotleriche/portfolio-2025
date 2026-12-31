@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function NowPage() {
   return (
     <div className="w-section py-16 md:py-24">
-      <PageHeader eyebrow={`Updated ${now.updated}`} title="Current Projects">
-        The technical and professional work I am focused on right now.
+      <PageHeader title="Current Projects">
+        The technical and professional work I am focused on right now. Updated {now.updated}.
       </PageHeader>
 
       <ul className="mt-14 max-w-2xl">

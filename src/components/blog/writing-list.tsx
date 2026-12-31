@@ -41,7 +41,7 @@ export default function WritingList({ posts }: { posts: WritingPost[] }) {
 
   if (posts.length === 0) {
     return (
-      <p className="mt-16 max-w-xl border-t border-line pt-10 font-serif text-3xl tracking-tight text-ink">
+      <p className="mt-16 max-w-xl border-t border-line pt-10 font-display text-3xl tracking-tight text-ink">
         Nothing published yet. Drafts stay off this page until the frontmatter
         says otherwise.
       </p>
@@ -93,7 +93,7 @@ export default function WritingList({ posts }: { posts: WritingPost[] }) {
           <RevealHeading
             as="h2"
             text={featured.title}
-            className="mt-3 font-serif text-4xl tracking-tight transition-colors group-hover:text-accent md:text-5xl"
+            className="mt-3 font-display text-4xl tracking-tight transition-colors group-hover:text-accent md:text-5xl"
           />
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
             {featured.description}
@@ -113,7 +113,7 @@ export default function WritingList({ posts }: { posts: WritingPost[] }) {
                   {formatDate(post.date)}
                 </span>
                 <span className="md:col-span-6">
-                  <span className="font-serif text-2xl tracking-tight text-ink transition-colors group-hover:text-accent">
+                  <span className="font-display text-2xl tracking-tight text-ink transition-colors group-hover:text-accent">
                     {post.title}
                   </span>
                   <span className="mt-1 block text-sm text-muted">

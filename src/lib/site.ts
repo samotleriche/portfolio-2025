@@ -15,8 +15,14 @@ export const site = {
     "Tomas Leriche is a software engineer and motion designer based in Santa Monica, California.",
 };
 
-type Project = {
+export type Project = {
+  /** URL segment for the project page. */
+  slug: string;
   name: string;
+  /** Page colour while this project is in front, taken from the project itself. */
+  ground: string;
+  /** Type colour on that ground. Keep the pair at 4.5:1 or better. */
+  ink: string;
   href: string;
   role: string;
   blurb: string;
@@ -30,7 +36,10 @@ type Project = {
 
 export const projects: readonly Project[] = [
   {
+    slug: "gugli-gallery",
     name: "Gugli Gallery",
+    ground: "#ff8dbd",
+    ink: "#17120f",
     href: "https://gugli-gallery.vercel.app/wall",
     role: "Creative direction, photography, and web development",
     blurb: "I documented Laurent Gugli’s work and built his online gallery.",
@@ -42,7 +51,10 @@ export const projects: readonly Project[] = [
     poster: "/work/gugli.jpg",
   },
   {
+    slug: "develocity",
     name: "Develocity",
+    ground: "#57c4c8",
+    ink: "#0b1416",
     href: "https://develocity.ai",
     role: "Senior software engineer",
     blurb: "The public site for Gradle’s build platform. It used to be Gradle.com.",
@@ -56,7 +68,10 @@ export const projects: readonly Project[] = [
     poster: "/work/develocity.jpg",
   },
   {
+    slug: "moodies",
     name: "Moodies",
+    ground: "#a81c62",
+    ink: "#f8ff52",
     href: "https://moodies-web-qyh1g2g31-leriche-media.vercel.app/",
     role: "Head of software development",
     blurb: "A fine-art collection by Asaf and Tomer Hanuka.",
@@ -70,7 +85,10 @@ export const projects: readonly Project[] = [
     poster: "/work/moodies.jpg",
   },
   {
+    slug: "ghosts-of-the-deep",
     name: "Ghosts of the Deep",
+    ground: "#0a0e10",
+    ink: "#bfe6f2",
     href: "https://www.ghostsofthedeep.io/",
     role: "Head of software development",
     blurb: "A token-gated sci-fi series and game.",
@@ -84,7 +102,10 @@ export const projects: readonly Project[] = [
     poster: "/work/ghosts.jpg",
   },
   {
+    slug: "ambush",
     name: "Ambush",
+    ground: "#5cf23c",
+    ink: "#0b0f0a",
     href: "https://www.ambushdesign.io/",
     role: "Head of software development",
     blurb: "The Web3 home for the Tokyo fashion house.",
@@ -98,7 +119,10 @@ export const projects: readonly Project[] = [
     poster: "/work/ambush.jpg",
   },
   {
+    slug: "cloud-niners",
     name: "Cloud Niners",
+    ground: "#ffc62e",
+    ink: "#17120a",
     href: "https://cloud-niners-dlke4no7f-leriche-media.vercel.app/",
     role: "Head of software development",
     blurb: "A story site for a collection of animated aircraft.",
@@ -111,7 +135,10 @@ export const projects: readonly Project[] = [
     poster: "/work/cloud-niners.jpg",
   },
   {
+    slug: "paragons",
     name: "Paragons",
+    ground: "#6d28b8",
+    ink: "#ffffff",
     href: "https://paragons-pvl6znwmu-paragons.vercel.app/",
     role: "Product and architecture",
     blurb: "A Web3 product from Non-Fungible Labs.",
@@ -122,7 +149,10 @@ export const projects: readonly Project[] = [
     poster: "/work/paragons.jpg",
   },
   {
+    slug: "vandalz",
     name: "Vandalz",
+    ground: "#b92a17",
+    ink: "#ffffff",
     href: "https://vandalz-web.vercel.app/",
     role: "Lead Engineer",
     blurb: "Whisbe’s 11,112-piece collection.",
@@ -135,7 +165,10 @@ export const projects: readonly Project[] = [
     poster: "/work/vandalz.jpg",
   },
   {
+    slug: "meta-rica",
     name: "Meta Rica",
+    ground: "#1fcabd",
+    ink: "#071d1b",
     href: "https://meta-rica-48nwzvc97-longlostfriends.vercel.app/",
     role: "Head of software development",
     blurb: "A site pairing virtual land with a resort in Costa Rica.",
@@ -148,7 +181,10 @@ export const projects: readonly Project[] = [
     poster: "/work/meta-rica.jpg",
   },
   {
+    slug: "3d-portfolio",
     name: "3D portfolio",
+    ground: "#c9a27a",
+    ink: "#1b130c",
     href: "https://three-js-1.vercel.app",
     role: "Personal",
     blurb: "An earlier site, built to learn Three.js in public.",

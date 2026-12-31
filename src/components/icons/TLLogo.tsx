@@ -29,7 +29,7 @@ function TLLogo({ className }: IconProps) {
         </linearGradient>
       </defs>
       <g className="tl-mark-a">
-      <mask id="path-1-inside-1_3_29" fill="currentColor">
+      <mask id="path-1-inside-1_3_29" fill="white">
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -44,7 +44,7 @@ function TLLogo({ className }: IconProps) {
       />
       </g>
       <g className="tl-mark-b">
-      <mask id="path-3-inside-2_3_29" fill="currentColor">
+      <mask id="path-3-inside-2_3_29" fill="white">
         <path
           fillRule="evenodd"
           clipRule="evenodd"
