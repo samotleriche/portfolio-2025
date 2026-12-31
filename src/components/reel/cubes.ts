@@ -71,12 +71,14 @@ const ROOMY = 1200;
  * part of the lineup, so on scroll they drift off along `out`.
  */
 const company: { place: Float; out: [number, number]; from: number }[] = [
-  { place: f(0.66, -1.06, -2.6, 0.56, 14, -26), out: [0.35, -0.7], from: ROOMY },
+  // Pale, so it floats clear of the white letters.
+  { place: f(1.24, -0.7, -2.4, 0.66, 12, -32), out: [0.8, -0.2], from: ROOMY },
   // Balances the lower left as soon as the wide layout starts.
   { place: f(-0.74, 1.12, -1.4, 0.86, -14, 26), out: [-0.7, 0.6], from: 0 },
   { place: f(1.24, 1.08, -2.2, 0.7, -14, -28), out: [0.7, 0.5], from: ROOMY },
   { place: f(0.02, -1.12, -2.8, 0.58, 14, 18), out: [-0.1, -0.7], from: ROOMY },
-  { place: f(1.24, -0.7, -2.4, 0.66, 12, -32), out: [0.8, -0.2], from: ROOMY },
+  // Fills the gap under the arm of the T, above the L. A dark cube, so the T stays crisp.
+  { place: f(-0.97, -0.26, -2.2, 0.66, 12, 28), out: [-0.5, 0.1], from: ROOMY },
 ];
 
 export type Ground = number | "house" | "theme";
