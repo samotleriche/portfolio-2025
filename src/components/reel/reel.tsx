@@ -5,22 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import ContactForm from "@/components/contact-form";
-import { dropGround, groundCss, groundVars, house, wearGround } from "@/lib/ground";
-import { projects, site } from "@/lib/site";
 import { nameWidth } from "@/lib/format";
-import type { Ground } from "./scene";
+import { dropGround, groundCss, groundVars, house, wearGround } from "@/lib/ground";
+import { projects, site, type Project } from "@/lib/site";
+import { mountCubes, type Ground } from "./cubes";
 
 const stops = projects.filter((project) => project.featured);
-// The featured projects sit side by side on the ribbon, in front of the rest.
-const reel = [...stops, ...projects.filter((project) => !project.featured)];
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function Reel({ children }: { children: ReactNode }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const hero = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLElement>(null);
+  const show = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLOListElement>(null);
   const close = useRef<HTMLElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  const arrived = useRef<number | null>(null);
   const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
   const [live, setLive] = useState(false);
@@ -29,111 +29,143 @@ export default function Reel({ children }: { children: ReactNode }) {
   // Before paint, so arriving from another page never shows the wrong colour.
   useBrowserLayoutEffect(() => {
     wearGround(house);
+    // Without motion the page stays as the server sent it: the name, then
+    // every project as its own coloured panel.
+    setLive(!matchMedia("(prefers-reduced-motion: reduce)").matches);
     return dropGround;
   }, []);
 
   useEffect(() => {
-    // Without motion or WebGL the page stays as the server sent it: the name,
-    // then every project as its own coloured panel.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return wearByPosition(stage.current!, close.current!);
-    }
-    let cancelled = false;
-    let unmount: (() => void) | undefined;
-    Promise.all([import("./scene"), document.fonts.ready])
-      .then(([{ mountReel }]) => {
-        if (cancelled) return;
-        setLive(true);
-        // Measure after the live layout is in place.
-        requestAnimationFrame(() => {
-          if (cancelled) return;
-          unmount = mountReel(
-            { canvas: canvas.current!, hero: hero.current!, stage: stage.current!, close: close.current! },
-            {
-              projects: reel,
-              stops: stops.length,
-              isPaused: () => pausedRef.current,
-              onGround: (next) => {
-                setGround(next);
-                wearGround(next === "theme" ? null : next === "house" ? house : reel[next]);
-              },
-            }
-          );
-        });
-      })
-      .catch(() => setLive(false));
-    return () => {
-      cancelled = true;
-      unmount?.();
+    if (!live) return wearByPosition(stage.current!, close.current!);
+
+    const play = () => {
+      const index = arrived.current;
+      if (index === null || pausedRef.current) return;
+      // A refused play (low power mode, a sleeping tab) is retried on the next
+      // tap or when the tab wakes, instead of leaving a frozen frame.
+      videos.current[index]?.play().catch(() => {});
     };
-  }, []);
+    const unmount = mountCubes({
+      show: show.current!,
+      pin: pin.current!,
+      close: close.current!,
+      isPaused: () => pausedRef.current,
+      onGround: (next) => {
+        setGround(next);
+        wearGround(next === "theme" ? null : next === "house" ? house : stops[next]);
+      },
+      onArrive: (index) => {
+        arrived.current = index;
+        videos.current.forEach((video, i) => {
+          if (!video || i === index) return;
+          video.pause();
+        });
+        const video = index === null ? null : videos.current[index];
+        if (!video) return;
+        video.currentTime = 0;
+        play();
+      },
+    });
+    // Fetch the recordings once the page is up, so each is ready on arrival.
+    const warm = setTimeout(() => {
+      for (const video of videos.current) if (video) video.preload = "auto";
+    }, 1200);
+    addEventListener("pointerdown", play);
+    document.addEventListener("visibilitychange", play);
+    return () => {
+      unmount();
+      clearTimeout(warm);
+      removeEventListener("pointerdown", play);
+      document.removeEventListener("visibilitychange", play);
+    };
+  }, [live]);
 
   function goTo(index: number) {
-    const top = stage.current!.getBoundingClientRect().top + scrollY;
-    const step = (stage.current!.offsetHeight - innerHeight) / (stops.length - 1);
-    scrollTo({ top: top + step * index });
+    const top = show.current!.getBoundingClientRect().top + scrollY;
+    const step = (show.current!.offsetHeight - innerHeight * 2) / (stops.length - 1);
+    scrollTo({ top: top + innerHeight + step * index });
+  }
+
+  function togglePause() {
+    pausedRef.current = !paused;
+    setPaused(!paused);
+    const video = arrived.current === null ? null : videos.current[arrived.current];
+    if (pausedRef.current) video?.pause();
+    else video?.play().catch(() => {});
   }
 
   return (
     <div className="reel" data-live={live || undefined}>
       <style>{groundCss(house)}</style>
-      <canvas ref={canvas} className="reel-canvas" aria-hidden />
 
-      <section ref={hero} className="hero">
-        <h1 data-type className="hero-name">
-          <span>Tomas</span> <span>Leriche</span>
-        </h1>
-        <div className="hero-foot">
-          <p>
-            {site.role}. I build for the web, and I like when it moves.
-          </p>
-          <a href="#work" className="link-draw">
-            Unwind the work
-          </a>
-        </div>
-      </section>
+      <div ref={show} className="show">
+        <div ref={pin} className="pin">
+          <section className="hero">
+            <div className="space">
+              <h1 data-name className="hero-name">
+                <span>Tomas</span> <span>Leriche</span>
+              </h1>
+              {stops.map((project, index) => (
+                <Cube
+                  key={project.slug}
+                  project={project}
+                  onClick={() => goTo(index)}
+                  video={(element) => {
+                    videos.current[index] = element;
+                  }}
+                />
+              ))}
+            </div>
+            <div data-foot className="hero-foot">
+              <p>{site.role}. I build for the web, and I like when it moves.</p>
+              <a
+                href="#work"
+                className="link-draw"
+                onClick={(event) => {
+                  if (!live) return;
+                  event.preventDefault();
+                  goTo(0);
+                }}
+              >
+                See the work
+              </a>
+            </div>
+          </section>
 
-      <section ref={stage} id="work" className="stage" aria-label="Selected work">
-        <ol className="stage-pin">
-          {stops.map((project, index) => (
-            <li
-              key={project.slug}
-              className="stop"
-              style={groundVars(project)}
-              data-state={ground === index ? "on" : typeof ground === "number" && ground > index ? "past" : "next"}
-              onFocus={(event) => {
-                if (live && ground !== index && event.target.matches(":focus-visible")) goTo(index);
-              }}
-            >
-              <Link href={`/work/${project.slug}`} className="film-box" tabIndex={-1} aria-hidden>
-                <Image src={project.poster!} alt="" fill sizes="(min-width: 768px) 64vw, 88vw" />
-              </Link>
-              <div className="stop-foot">
-                <h2 className="stop-name" style={nameWidth(project.name)}>
-                  <span>{project.name}</span>
-                </h2>
-                <div className="stop-note">
-                  <p>{project.blurb}</p>
-                  <p className="text-muted">{project.role}</p>
-                  <Link href={`/work/${project.slug}`} className="link-solid">
-                    See the project<span className="sr-only">: {project.name}</span>
-                  </Link>
+          <ol ref={stage} id="work" className="stage" aria-label="Selected work">
+            {stops.map((project, index) => (
+              <li
+                key={project.slug}
+                className="stop"
+                style={groundVars(project)}
+                data-state={ground === index ? "on" : typeof ground === "number" && ground > index ? "past" : "next"}
+                onFocus={(event) => {
+                  if (live && ground !== index && event.target.matches(":focus-visible")) goTo(index);
+                }}
+              >
+                <Link href={`/work/${project.slug}`} className="film-box" tabIndex={-1} aria-hidden>
+                  {live ? null : <Image src={project.poster!} alt="" fill sizes="(min-width: 768px) 64vw, 88vw" />}
+                </Link>
+                <div className="stop-foot">
+                  <h2 className="stop-name" style={nameWidth(project.name)}>
+                    <span>{project.name}</span>
+                  </h2>
+                  <div className="stop-note">
+                    <p>{project.blurb}</p>
+                    <p className="text-muted">{project.role}</p>
+                    <Link href={`/work/${project.slug}`} className="link-solid">
+                      See the project<span className="sr-only">: {project.name}</span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
 
       {live && ground !== "theme" ? (
-        <button
-          type="button"
-          className="reel-pause"
-          onClick={() => {
-            pausedRef.current = !paused;
-            setPaused(!paused);
-          }}
-        >
+        <button type="button" className="reel-pause" onClick={togglePause}>
           {paused ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
           {paused ? "Play motion" : "Pause motion"}
         </button>
@@ -142,9 +174,14 @@ export default function Reel({ children }: { children: ReactNode }) {
       <div className="reel-between">{children}</div>
 
       <section ref={close} id="contact" className="close" style={groundVars(house)}>
-        <h2 data-type className="close-name">
-          <span>Let’s</span> <span>talk</span>
-        </h2>
+        <div className="space">
+          <h2 data-name className="close-name">
+            <span>Let’s</span> <span>talk</span>
+          </h2>
+          {stops.map((project) => (
+            <Cube key={project.slug} project={project} />
+          ))}
+        </div>
         <div className="close-body">
           <p>
             Tell me about a project, or the work. You can also write to{" "}
@@ -153,6 +190,38 @@ export default function Reel({ children }: { children: ReactNode }) {
           <ContactForm />
         </div>
       </section>
+    </div>
+  );
+}
+
+/** Decorative: the same projects are listed, linked and focusable in the stage. */
+function Cube({
+  project,
+  video,
+  onClick,
+}: {
+  project: Project;
+  video?: (element: HTMLVideoElement | null) => void;
+  onClick?: () => void;
+}) {
+  const picture = project.still ?? project.poster!;
+  const face = (name: string) => (
+    <div data-part={name} className="face">
+      <Image src={picture} alt="" fill sizes="280px" />
+    </div>
+  );
+  return (
+    <div data-cube className="cube" style={groundVars(project)} onClick={onClick} aria-hidden>
+      {face("left")}
+      {face("right")}
+      {face("top")}
+      {face("bottom")}
+      <div data-part="film" className="face film">
+        {video ? (
+          <video ref={video} src={project.video} poster={project.poster} muted loop playsInline preload="none" tabIndex={-1} />
+        ) : null}
+      </div>
+      {face("still")}
     </div>
   );
 }

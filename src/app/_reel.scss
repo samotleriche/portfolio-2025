@@ -1,7 +1,7 @@
 /* The homepage reel, the project pages, and the project index. */
 
 :root {
-  /* Where the front frame of film rests. Mirrors frameBox() in scene.ts. */
+  /* Where the front frame of film rests. Mirrors frameBox() in cubes.ts. */
   --film-w: min(64vw, 54svh * 1.82857);
   --film-top: 11.5svh;
 
@@ -20,20 +20,115 @@
   position: relative;
 }
 
-.reel > section,
 .reel-between {
   position: relative;
-  z-index: 1;
 }
 
-.reel-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100svh;
-  pointer-events: none;
-  visibility: hidden;
+/* Cubes -------------------------------------------------------------- */
+
+/* The name is a flat sheet in the same 3D space as the cubes, so the browser
+   sorts which ones pass in front of it and which pass behind. */
+.space {
+  transform-style: preserve-3d;
+}
+
+.cube {
+  display: none;
+}
+
+.reel[data-live] {
+  .hero,
+  .close {
+    perspective: var(--lens);
+    perspective-origin: 50% 50svh;
+  }
+
+  /* Both spaces start at the section's own corner, which the cubes are
+     placed from. */
+  .hero .space {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--h-navbar) var(--gutter) 6rem;
+  }
+
+  .hero-foot {
+    margin-top: auto;
+  }
+
+  .close .space {
+    margin: -15svh calc(-1 * var(--gutter)) 0;
+    padding: 15svh var(--gutter) 0;
+  }
+
+  [data-name] {
+    margin-block: 0;
+  }
+
+  .cube {
+    position: absolute;
+    top: 50svh;
+    left: 50%;
+    display: block;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
+.face {
+  position: absolute;
+  top: calc(var(--cell) / -2);
+  left: calc(var(--cell) / -2);
+  width: var(--cell);
+  height: var(--cell);
+  overflow: hidden;
+  background: var(--own-bg);
+  backface-visibility: hidden;
+
+  img {
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &[data-part="left"]::after,
+  &[data-part="right"]::after {
+    background: rgb(0 0 0 / 0.34);
+  }
+
+  &[data-part="top"]::after {
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  &[data-part="bottom"]::after {
+    background: rgb(0 0 0 / 0.52);
+  }
+
+  &[data-part="still"] {
+    left: calc(var(--cell) * -0.914285);
+    width: calc(var(--cell) * 1.82857);
+  }
+
+  &.film {
+    top: calc(var(--unit) / -2);
+    height: var(--unit);
+    left: calc(var(--unit) * -0.914285);
+    width: calc(var(--unit) * 1.82857);
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 }
 
 /* Name -------------------------------------------------------------- */
@@ -44,8 +139,6 @@
   flex-direction: column;
   justify-content: space-between;
   padding: calc(var(--h-navbar) + 0.5rem) var(--gutter) 3rem;
-  touch-action: pan-y;
-  user-select: none;
 }
 
 .hero-name,
@@ -58,20 +151,21 @@
 
   span {
     display: block;
+    width: fit-content;
   }
 }
 
 .hero-name {
   margin-block: auto;
 
-  /* Each line is set at the size where it fills the measure exactly. */
+  /* Both lines come out the same width, with room beside them for a cube. */
   span:nth-child(1) {
-    font-size: min(27.1vw, 43svh);
+    font-size: min(24.4vw, 43svh);
     font-stretch: 87.5%;
   }
 
   span:nth-child(2) {
-    font-size: min(29.3vw, 46.5svh);
+    font-size: min(26.4vw, 46.5svh);
     font-stretch: 75%;
   }
 
@@ -88,10 +182,6 @@
   }
 }
 
-.reel[data-live] [data-type] {
-  -webkit-text-fill-color: transparent;
-}
-
 .hero-foot {
   display: flex;
   align-items: flex-end;
@@ -103,12 +193,10 @@
   p {
     width: fit-content;
     max-width: 24rem;
-    background: var(--bg);
   }
 
   a {
     width: fit-content;
-    background: var(--bg);
     white-space: nowrap;
   }
 
@@ -187,19 +275,30 @@
 }
 
 .reel[data-live] {
-  .reel-canvas {
-    visibility: visible;
+  /* One screen to line up, four moves between five projects, one to leave. */
+  .show {
+    height: 640svh;
   }
 
-  .stage {
-    height: 540svh;
-  }
-
-  .stage-pin {
+  .pin {
     position: sticky;
     top: 0;
     height: 100svh;
     overflow: hidden;
+  }
+
+  .hero,
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+
+  .stage {
+    pointer-events: none;
+  }
+
+  .hero .cube {
+    cursor: pointer;
   }
 
   .stop {
@@ -213,10 +312,6 @@
 
   .stop[data-state="on"] {
     pointer-events: auto;
-  }
-
-  .film-box img {
-    visibility: hidden;
   }
 
   .stop-name span {

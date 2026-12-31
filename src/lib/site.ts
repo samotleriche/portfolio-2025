@@ -32,6 +32,8 @@ export type Project = {
   featured?: boolean;
   video?: string;
   poster?: string;
+  /** A better single picture than the first frame, where that frame is dull. */
+  still?: string;
 };
 
 export const projects: readonly Project[] = [
@@ -100,6 +102,7 @@ export const projects: readonly Project[] = [
     featured: true,
     video: "/work/ghosts.webm",
     poster: "/work/ghosts.jpg",
+    still: "/work/ghosts-still.jpg",
   },
   {
     slug: "ambush",
