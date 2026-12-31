@@ -43,28 +43,11 @@
     perspective-origin: 50% 50svh;
   }
 
-  /* Both spaces start at the section's own corner, which the cubes are
-     placed from. */
-  .hero .space {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: var(--h-navbar) var(--gutter) 6rem;
-  }
-
-  .hero-foot {
-    margin-top: auto;
-  }
-
+  /* Like the hero's, this space starts at the section's own corner, which
+     the cubes are placed from. */
   .close .space {
     margin: -15svh calc(-1 * var(--gutter)) 0;
     padding: 15svh var(--gutter) 0;
-  }
-
-  [data-name] {
-    margin-block: 0;
   }
 
   .cube {
@@ -141,11 +124,22 @@
 /* Name -------------------------------------------------------------- */
 
 .hero {
+  position: relative;
   display: flex;
   min-height: 100svh;
   flex-direction: column;
   justify-content: space-between;
   padding: calc(var(--h-navbar) + 0.5rem) var(--gutter) 3rem;
+}
+
+/* The same with and without motion, so nothing jumps when the script starts. */
+.hero .space {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--h-navbar) var(--gutter) 6rem;
 }
 
 .hero-name,
@@ -163,8 +157,6 @@
 }
 
 .hero-name {
-  margin-block: auto;
-
   /* Both lines come out the same width, with room beside them for a cube. */
   span:nth-child(1) {
     font-size: min(24.4vw, 43svh);
@@ -190,7 +182,9 @@
 }
 
 .hero-foot {
+  position: relative;
   display: flex;
+  margin-top: auto;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
@@ -331,18 +325,22 @@
     pointer-events: auto;
   }
 
-  .stop-name span {
+  /* Only once the cubes are up: otherwise the titles are seen leaving on load. */
+  &[data-ready] .stop-name span {
     transition:
       transform 0.7s cubic-bezier(0.2, 0.9, 0.15, 1),
       font-stretch 0.9s cubic-bezier(0.2, 0.9, 0.15, 1);
   }
 
-  .stop-note {
+  &[data-ready] .stop-note {
     transition: opacity 0.35s ease;
   }
 
   .stop:not([data-state="on"]) .stop-note {
     opacity: 0;
+  }
+
+  &[data-ready] .stop:not([data-state="on"]) .stop-note {
     transition-duration: 0.12s;
   }
 

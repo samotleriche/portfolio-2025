@@ -26,6 +26,7 @@ export default function Reel({ children }: { children: ReactNode }) {
   const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
   const [live, setLive] = useState(false);
+  const [ready, setReady] = useState(false);
   const [ground, setGround] = useState<Ground>("house");
 
   // Before paint, so arriving from another page never shows the wrong colour.
@@ -51,6 +52,10 @@ export default function Reel({ children }: { children: ReactNode }) {
       },
       starts: stops.map((project) => project.videoStart ?? 0),
     });
+    // Two frames, so the titles are already out of sight when they get to animate.
+    let settle = requestAnimationFrame(() => {
+      settle = requestAnimationFrame(() => setReady(true));
+    });
     // Fetch the recordings once the page is up, so each is ready on arrival.
     const warm = setTimeout(() => {
       for (const video of videos.current) if (video) video.preload = "auto";
@@ -58,6 +63,7 @@ export default function Reel({ children }: { children: ReactNode }) {
     return () => {
       unmount();
       clearTimeout(warm);
+      cancelAnimationFrame(settle);
     };
   }, [live]);
 
@@ -73,7 +79,7 @@ export default function Reel({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="reel" data-live={live || undefined}>
+    <div className="reel" data-live={live || undefined} data-ready={ready || undefined}>
       <style>{groundCss(house)}</style>
 
       <div ref={show} className="show">
